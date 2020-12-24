@@ -1,3 +1,1 @@
-# Himalaya
-
-📫 Minimalist mail client, written in Rust.
+Himalaya is a minimalist email client, written in Rust. It allows you to manage your emails via a simple CLI.
