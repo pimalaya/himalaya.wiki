@@ -1,1 +1,3 @@
-Welcome to the himalaya wiki!
+# Himalaya
+
+📫 Minimalist mail client, written in Rust.
