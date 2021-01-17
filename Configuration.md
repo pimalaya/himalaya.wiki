@@ -13,8 +13,8 @@ The file should follow this format:
 
   [account_name: string]: {
     default: optional<boolean> (default to `false`)
-    name: optional<string> (default to root `name`)
-    downloads_dir: optional<string> (default to root `downloads_dir`)
+    name: optional<string> (default to global `name`)
+    downloads_dir: optional<string> (default to global `downloads_dir`)
     email: string
 
     imap_host: string
