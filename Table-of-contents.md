@@ -1,0 +1,1 @@
+Welcome to Himalaya, a minimalist CLI email client written in Rust.
