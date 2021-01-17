@@ -1,4 +1,4 @@
-* [Motivation](/Motivation)
+* [Motivation](./Motivation)
 * [Installation](./Installation)
   * [From binary](./Installation:from-binary)
   * [From sources](./Installation:from-sources)
