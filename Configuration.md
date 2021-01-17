@@ -1,41 +1,9 @@
-Himalaya is customizable via a TOML file. The file can be located at:
-
-* `$XDG_CONFIG_HOME/himalaya/config.toml`
-* `$HOME/.config/himalaya/config.toml`
-* `/tmp/himalaya/config.toml`
-
-The file should follow this format:
-
-```
-{
-  name: string
-  downloads_dir: optional<string> (default to `/tmp`)
-
-  [account_name: string]: {
-    default: optional<boolean> (default to `false`)
-    name: optional<string> (default to root `name`)
-    downloads_dir: optional<string> (default to root `downloads_dir`)
-    email: string
-
-    imap_host: string
-    imap_port: integer
-    imap_login: string
-    imap_passwd_cmd: string
-
-    smtp_host: string
-    smtp_port: integer
-    smtp_login: string
-    smtp_passwd_cmd: string
-  }
-}
-```
-
-### Global properties
+## Global properties
 
 * `name`: full name of the user
 * `downloads_dir`: folder used to download attachments
 
-### Account properties
+## Account properties
 
 Himalaya supports the multi accounts. Each accounts should be included in a TOML section with a unique name.
 
@@ -50,23 +18,39 @@ Himalaya supports the multi accounts. Each accounts should be included in a TOML
   * Using [pass](https://www.passwordstore.org/): `pass show my-password`
   * Using macOS's security tool: `security find-internet-password -gs my-password -w`
 
+
+## Example
+
 ```toml
-name = "Full name"
-downloads_dir = "/abs/path/to/downloads" # default: /tmp
+name = "Paul DURANT"
+downloads_dir = "/home/pdurant/Downloads"
 
-[account-name]
-default = true                           # default: false
-name = "Full name"                       # default: global name
-downloads_dir = "/abs/path/to/downloads" # default: global downloads_dir
-email = "test@mail.com"
+[gmail]
+default = true
+email = "p.durant@gmail.test.com"
 
-imap_host = "imap.mail.com"
+imap_host = "imap.gmail.com"
 imap_port = 993
-imap_login = "test@mail.com"
-imap_passwd_cmd = "pass show account-1"
+imap_login = "p.durant@gmail.test.com"
+imap_passwd_cmd = "pass show gmail"
 
 smtp_host = "smtp.gmail.com"
 smtp_port = 487
-smtp_login = "test@mail.com"
-smtp_passwd_cmd = "pass show account-1"
+smtp_login = "p.durant@gmail.test.com"
+smtp_passwd_cmd = "pass show gmail"
+
+[posteo]
+name = "Paul D."
+downloads_dir = "/home/pdurant/Downloads/posteo"
+email = "paul.durant@posteo.test"
+
+imap_host = "posteo.de"
+imap_port = 993
+imap_login = "paul.durant@posteo.test.com"
+imap_passwd_cmd = "pass show posteo"
+
+smtp_host = "posteo.de"
+smtp_port = 487
+smtp_login = "paul.durant@posteo.test.com"
+smtp_passwd_cmd = "pass show posteo"
 ```
