@@ -1,3 +1,35 @@
+Himalaya is customizable via a TOML file. The file can be located at:
+
+* `$XDG_CONFIG_HOME/himalaya/config.toml`
+* `$HOME/.config/himalaya/config.toml`
+* `/tmp/himalaya/config.toml`
+
+The file should follow this format:
+
+```
+{
+  name: string
+  downloads_dir: optional<string> (default to `/tmp`)
+
+  [account_name: string]: {
+    default: optional<boolean> (default to `false`)
+    name: optional<string> (default to root `name`)
+    downloads_dir: optional<string> (default to root `downloads_dir`)
+    email: string
+
+    imap_host: string
+    imap_port: integer
+    imap_login: string
+    imap_passwd_cmd: string
+
+    smtp_host: string
+    smtp_port: integer
+    smtp_login: string
+    smtp_passwd_cmd: string
+  }
+}
+```
+
 ## Global properties
 
 * `name`: full name of the user
