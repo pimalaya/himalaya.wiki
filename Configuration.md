@@ -12,9 +12,9 @@ The file should follow this format:
   downloads_dir: optional<string> (default to `/tmp`)
 
   [account_name: string]: {
-    default: optional<boolean> (default to `false`)
     name: optional<string> (default to global `name`)
     downloads_dir: optional<string> (default to global `downloads_dir`)
+    default: optional<boolean> (default to `false`)
     email: string
 
     imap_host: string
@@ -39,9 +39,9 @@ The file should follow this format:
 
 Himalaya supports the multi accounts. Each accounts should be included in a TOML section with a unique name.
 
-* `default`: should use this account by default (if no account specified when using the CLI)
 * `name`: override the global `name` for this account
 * `downloads_dir`: override the global `downloads_dir` for this account
+* `default`: should use this account by default (if no account specified when using the CLI)
 * `email`: account's email address
 * `(imap|smtp)_host`: server hostname
 * `(imap|smtp)_port`: server port
