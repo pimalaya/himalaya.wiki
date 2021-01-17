@@ -1,0 +1,1 @@
+Himalaya can be installed either [from binary](./Installation:from-binary) or [from sources](./Installation:from-sources). Once installed, you can set up [completion](./Installation:completion) for various shells (bash, zsh and fish).
