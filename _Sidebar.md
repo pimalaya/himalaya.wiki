@@ -1,6 +1,6 @@
 * [Motivation](/Motivation)
 * [Installation](./Installation)
-  * [From binary](./Installation:From binary)
+  * [From binary](./Installation:From_binary)
   * [From sources](./Motivation)
   * [Completion](./Motivation)
 * [Configuration](./Motivation)
