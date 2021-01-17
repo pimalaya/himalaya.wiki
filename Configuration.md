@@ -1,4 +1,4 @@
-Himalaya is customizable via a TOML file. The file can be located at:
+Himalaya is customizable via a [TOML](https://toml.io/en/) file. The file can be located at:
 
 * `$XDG_CONFIG_HOME/himalaya/config.toml`
 * `$HOME/.config/himalaya/config.toml`
