@@ -9,23 +9,23 @@ The file should follow this format:
 ```
 {
   name: string
-  downloads_dir: optional<string> (default to `/tmp`)
+  downloads-dir: optional<string> (default to `/tmp`)
 
   [account_name: string]: {
     name: optional<string> (default to global `name`)
-    downloads_dir: optional<string> (default to global `downloads_dir`)
+    downloads-dir: optional<string> (default to global `downloads-dir`)
     default: optional<boolean> (default to `false`)
     email: string
 
-    imap_host: string
-    imap_port: integer
-    imap_login: string
-    imap_passwd_cmd: string
+    imap-host: string
+    imap-port: integer
+    imap-login: string
+    imap-passwd-cmd: string
 
-    smtp_host: string
-    smtp_port: integer
-    smtp_login: string
-    smtp_passwd_cmd: string
+    smtp-host: string
+    smtp-port: integer
+    smtp-login: string
+    smtp-passwd-cmd: string
   }
 }
 ```
@@ -33,20 +33,20 @@ The file should follow this format:
 ## Global properties
 
 * `name`: full name of the user
-* `downloads_dir`: folder used to download attachments
+* `downloads-dir`: folder used to download attachments
 
 ## Account properties
 
 Himalaya supports the multi accounts. Each accounts should be included in a TOML section with a unique name.
 
 * `name`: override the global `name` for this account
-* `downloads_dir`: override the global `downloads_dir` for this account
+* `downloads-dir`: override the global `downloads-dir` for this account
 * `default`: should use this account by default (if no account specified when using the CLI)
 * `email`: account's email address
-* `(imap|smtp)_host`: server hostname
-* `(imap|smtp)_port`: server port
-* `(imap|smtp)_login`: account login
-* `(imap|smtp)_passwd_cmd`: shell command used to retrieved the account password. Eg:
+* `(imap|smtp)-host`: server hostname
+* `(imap|smtp)-port`: server port
+* `(imap|smtp)-login`: account login
+* `(imap|smtp)-passwd-cmd`: shell command used to retrieved the account password. Eg:
   * Using [pass](https://www.passwordstore.org/): `pass show my-password`
   * Using macOS's security tool: `security find-internet-password -gs my-password -w`
 
@@ -55,34 +55,34 @@ Himalaya supports the multi accounts. Each accounts should be included in a TOML
 
 ```toml
 name = "Paul DURANT"
-downloads_dir = "/home/pdurant/Downloads"
+downloads-dir = "/home/pdurant/Downloads"
 
 [gmail]
 default = true
 email = "p.durant@gmail.test.com"
 
-imap_host = "imap.gmail.com"
-imap_port = 993
-imap_login = "p.durant@gmail.test.com"
-imap_passwd_cmd = "pass show gmail"
+imap-host = "imap.gmail.com"
+imap-port = 993
+imap-login = "p.durant@gmail.test.com"
+imap-passwd-cmd = "pass show gmail"
 
-smtp_host = "smtp.gmail.com"
-smtp_port = 487
-smtp_login = "p.durant@gmail.test.com"
-smtp_passwd_cmd = "pass show gmail"
+smtp-host = "smtp.gmail.com"
+smtp-port = 487
+smtp-login = "p.durant@gmail.test.com"
+smtp-passwd-cmd = "pass show gmail"
 
 [posteo]
 name = "Paul D."
-downloads_dir = "/home/pdurant/Downloads/posteo"
+downloads-dir = "/home/pdurant/Downloads/posteo"
 email = "paul.durant@posteo.test"
 
-imap_host = "posteo.de"
-imap_port = 993
-imap_login = "paul.durant@posteo.test.com"
-imap_passwd_cmd = "pass show posteo"
+imap-host = "posteo.de"
+imap-port = 993
+imap-login = "paul.durant@posteo.test.com"
+imap-passwd-cmd = "pass show posteo"
 
-smtp_host = "posteo.de"
-smtp_port = 487
-smtp_login = "paul.durant@posteo.test.com"
-smtp_passwd_cmd = "pass show posteo"
+smtp-host = "posteo.de"
+smtp-port = 487
+smtp-login = "paul.durant@posteo.test.com"
+smtp-passwd-cmd = "pass show posteo"
 ```
