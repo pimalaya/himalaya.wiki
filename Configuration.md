@@ -10,6 +10,7 @@ The file should follow this format:
 {
   name: string
   downloads-dir: optional<string> (default to `/tmp`)
+  notify-cmd: optional<string> (default to `notify-send "sender" "subject"`)
 
   [account_name: string]: {
     name: optional<string> (default to global `name`)
@@ -19,11 +20,13 @@ The file should follow this format:
 
     imap-host: string
     imap-port: integer
+    imap-starttls: optional<boolean> (default to `false`)
     imap-login: string
     imap-passwd-cmd: string
 
     smtp-host: string
     smtp-port: integer
+    smtp-starttls: optional<boolean> (default to `false`)
     smtp-login: string
     smtp-passwd-cmd: string
   }
@@ -34,6 +37,8 @@ The file should follow this format:
 
 * `name`: full name of the user
 * `downloads-dir`: folder used to download attachments
+* `notify-cmd`: command used to notify user when receiving a new message
+  * The command should accept 2 parameters: the sender and the subject
 
 ## Account properties
 
@@ -45,8 +50,9 @@ Himalaya supports the multi accounts. Each accounts should be included in a TOML
 * `email`: account's email address
 * `(imap|smtp)-host`: server hostname
 * `(imap|smtp)-port`: server port
+* `(imap|smtp)-starttls`: use STARTTLS instead of TLS/SSL
 * `(imap|smtp)-login`: account login
-* `(imap|smtp)-passwd-cmd`: shell command used to retrieved the account password. Eg:
+* `(imap|smtp)-passwd-cmd`: shell command used to retrieved the account password. For eg:
   * Using [pass](https://www.passwordstore.org/): `pass show my-password`
   * Using macOS's security tool: `security find-internet-password -gs my-password -w`
 
