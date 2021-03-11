@@ -51,17 +51,17 @@ downloads-dir = "/abs/path/to/downloads"
 
 [gmail]
 default = true
-email = "my.email@gmail.com"
+email = "your.email@gmail.com"
 
 imap-host = "imap.gmail.com"
 imap-port = 993
-imap-login = "test@gmail.com"
+imap-login = "your.email@gmail.com"
 imap-passwd-cmd = "pass show gmail"
 
 smtp-host = "smtp.gmail.com"
 smtp-port = 487
-smtp-login = "test@gmail.com"
-smtp-passwd-cmd = "security find-internet-password -gs posteo -w"
+smtp-login = "your.email@gmail.com"
+smtp-passwd-cmd = "security find-internet-password -gs gmail -w"
 ```
 
 *See the [wiki section](https://github.com/soywod/himalaya/wiki/Configuration)

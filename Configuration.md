@@ -1,4 +1,7 @@
-Himalaya is customizable via a [TOML](https://toml.io/en/) file. The file can be located at:
+## File
+
+Himalaya is customizable via a [TOML](https://toml.io/en/) file that can be
+located at:
 
 * `$XDG_CONFIG_HOME/himalaya/config.toml`
 * `$HOME/.config/himalaya/config.toml`
@@ -7,46 +10,47 @@ Himalaya is customizable via a [TOML](https://toml.io/en/) file. The file can be
 The file should follow this format:
 
 ```
-{
-  name: string
-  downloads-dir: optional<string> (default to `/tmp`)
-  notify-cmd: optional<string> (default to `notify-send "sender" "subject"`)
+name: string
+downloads-dir: optional<string> (default to `/tmp`)
+notify-cmd: optional<string> (default to `notify-send`)
 
-  [account_name: string]: {
-    name: optional<string> (default to global `name`)
-    downloads-dir: optional<string> (default to global `downloads-dir`)
-    default: optional<boolean> (default to `false`)
-    email: string
+[account 1]:
+name: optional<string> (default to global `name`)
+downloads-dir: optional<string> (default to global `downloads-dir`)
+default: optional<boolean> (default to `false`)
+email: string
 
-    imap-host: string
-    imap-port: integer
-    imap-starttls: optional<boolean> (default to `false`)
-    imap-login: string
-    imap-passwd-cmd: string
+imap-host: string
+imap-port: integer
+imap-starttls: optional<boolean> (default to `false`)
+imap-login: string
+imap-passwd-cmd: string
 
-    smtp-host: string
-    smtp-port: integer
-    smtp-starttls: optional<boolean> (default to `false`)
-    smtp-login: string
-    smtp-passwd-cmd: string
-  }
-}
+smtp-host: string
+smtp-port: integer
+smtp-starttls: optional<boolean> (default to `false`)
+smtp-login: string
+smtp-passwd-cmd: string
+
+[account 2]:
+...
 ```
 
-## Global properties
+## Global settings
 
 * `name`: full name of the user
 * `downloads-dir`: folder used to download attachments
 * `notify-cmd`: command used to notify user when receiving a new message
-  * The command should accept 2 parameters: the sender and the subject
+  * The command should accept two string parameters: the sender and the subject
 
-## Account properties
+## Account settings
 
-Himalaya supports the multi accounts. Each accounts should be included in a TOML section with a unique name.
+Himalaya supports multi accounting. Each accounts should be included in a TOML
+section with a unique name.
 
 * `name`: override the global `name` for this account
 * `downloads-dir`: override the global `downloads-dir` for this account
-* `default`: should use this account by default (if no account specified when using the CLI)
+* `default`: should use this account by default (if no account specified while using the CLI)
 * `email`: account's email address
 * `(imap|smtp)-host`: server hostname
 * `(imap|smtp)-port`: server port
@@ -56,7 +60,6 @@ Himalaya supports the multi accounts. Each accounts should be included in a TOML
   * Using [pass](https://www.passwordstore.org/): `pass show my-password`
   * Using macOS's security tool: `security find-internet-password -gs my-password -w`
 
-
 ## Example
 
 ```toml
@@ -65,17 +68,29 @@ downloads-dir = "/home/pdurant/Downloads"
 
 [gmail]
 default = true
-email = "p.durant@gmail.test.com"
+email = "p.durant@gmail.com"
 
 imap-host = "imap.gmail.com"
 imap-port = 993
-imap-login = "p.durant@gmail.test.com"
+imap-login = "p.durant@gmail.com"
 imap-passwd-cmd = "pass show gmail"
 
 smtp-host = "smtp.gmail.com"
 smtp-port = 487
-smtp-login = "p.durant@gmail.test.com"
+smtp-login = "p.durant@gmail.com"
 smtp-passwd-cmd = "pass show gmail"
+
+[outlook]
+imap-host = "outlook.office365.com"
+imap-port = 993
+imap-login = "pdurant@outlook.com"
+imap-passwd-cmd = "echo password"
+
+smtp-host = "smtp.office365.com"
+smtp-port = 587
+smtp-starttls = true
+smtp-login = "pdurant@outlook.com"
+smtp-passwd-cmd = "echo password"
 
 [posteo]
 name = "Paul D."
@@ -84,11 +99,11 @@ email = "paul.durant@posteo.test"
 
 imap-host = "posteo.de"
 imap-port = 993
-imap-login = "paul.durant@posteo.test.com"
-imap-passwd-cmd = "pass show posteo"
+imap-login = "paul.durant@posteo.com"
+imap-passwd-cmd = "security find-internet-password -gs posteo -w"
 
 smtp-host = "posteo.de"
 smtp-port = 487
-smtp-login = "paul.durant@posteo.test.com"
-smtp-passwd-cmd = "pass show posteo"
+smtp-login = "paul.durant@posteo.com"
+smtp-passwd-cmd = "security find-internet-password -gs posteo -w"
 ```
