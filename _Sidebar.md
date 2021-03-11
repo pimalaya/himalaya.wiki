@@ -1,8 +1,5 @@
 * [Motivation](./Motivation)
 * [Installation](./Installation)
-  * [From binary](./Installation:from-binary)
-  * [From sources](./Installation:from-sources)
-  * [Completion](./Installation:completion)
 * [Configuration](./Configuration)
 * [Usage](./Usage)
   * [List mailboxes](./Usage:list-mailboxes)
