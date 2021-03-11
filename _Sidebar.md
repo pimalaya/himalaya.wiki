@@ -1,4 +1,3 @@
-* [Motivation](./Motivation)
 * [Installation](./Installation)
 * [Configuration](./Configuration)
 * [Usage](./Usage)
@@ -10,6 +9,7 @@
   * [Write a new message](./Usage:write-a-new-message)
   * [Reply to a message](./Usage:reply-to-a-message)
   * [Forward a message](./Usage:forward-a-message)
+  * [Listen to new messages](./Usage:listen-to-new-messages)
 * [License](https://github.com/soywod/himalaya/blob/master/LICENSE)
 * [Changelog](https://github.com/soywod/himalaya/blob/master/CHANGELOG.md)
 * [Credits](./Credits)
