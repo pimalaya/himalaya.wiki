@@ -5,7 +5,7 @@ located at:
 
 * `$XDG_CONFIG_HOME/himalaya/config.toml`
 * `$HOME/.config/himalaya/config.toml`
-* `/tmp/himalaya/config.toml`
+* `$HOME/.himalayarc`
 
 The file should follow this format:
 
