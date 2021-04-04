@@ -11,14 +11,15 @@ The file should follow this format:
 
 ```
 name: string
-downloads-dir: optional<string> (default to `/tmp`)
-notify-cmd: optional<string> (default to `notify-send`)
+downloads-dir: optional<string> (default: `/tmp`)
+notify-cmd: optional<string> (default: `notify-send`)
+signature: optional<string>
 
 [account 1]:
-name: optional<string> (default to global `name`)
-downloads-dir: optional<string> (default to global `downloads-dir`)
-default: optional<boolean> (default to `false`)
-email: string
+name: optional<string> (default: global `name`)
+downloads-dir: optional<string> (default: global `downloads-dir`)
+signature: optional<string> (default: global `signature`)
+default: optional<boolean> (default: `false`)
 
 imap-host: string
 imap-port: integer
@@ -40,6 +41,7 @@ smtp-passwd-cmd: string
 
 * `name`: full name of the user
 * `downloads-dir`: folder used to download attachments
+* `signature`: signature to add at the bottom of all messages
 * `notify-cmd`: command used to notify user when receiving a new message
   * The command should accept two string parameters: the sender and the subject
 
@@ -50,6 +52,7 @@ section with a unique name.
 
 * `name`: override the global `name` for this account
 * `downloads-dir`: override the global `downloads-dir` for this account
+* `signature`: override the global `signature` for this account
 * `default`: should use this account by default (if no account specified while using the CLI)
 * `email`: account's email address
 * `(imap|smtp)-host`: server hostname
@@ -65,6 +68,7 @@ section with a unique name.
 ```toml
 name = "Paul DURANT"
 downloads-dir = "/home/pdurant/Downloads"
+signature = "Cordialement,\nPaul DURANT"
 
 [gmail]
 default = true
@@ -81,6 +85,8 @@ smtp-login = "p.durant@gmail.com"
 smtp-passwd-cmd = "pass show gmail"
 
 [outlook]
+signature = "Regards,\nPaul DURANT\nSent from Outlook"
+
 imap-host = "outlook.office365.com"
 imap-port = 993
 imap-login = "pdurant@outlook.com"
