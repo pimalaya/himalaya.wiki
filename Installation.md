@@ -7,6 +7,24 @@ curl -sSL https://raw.githubusercontent.com/soywod/himalaya/master/install.sh | 
 *Linux, OSX and Windows are supported. See the [releases
 section](https://github.com/soywod/himalaya/releases).*
 
+## From AUR
+
+For example, using [`yay`](https://github.com/Jguer/yay):
+
+```bash
+yay -S himalaya-git
+```
+
+Or manually:
+
+```bash
+git clone https://aur.archlinux.org/himalaya-git.git
+cd himalaya-git
+makepkg -isc
+```
+
+*Thanks to [vestingz](https://github.com/vestingz) who created the repository.*
+
 ## From sources
 
 First you need to install the Rust development environment (see the [rust
