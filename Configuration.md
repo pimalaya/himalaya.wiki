@@ -24,12 +24,14 @@ default: optional<boolean> (default: `false`)
 imap-host: string
 imap-port: integer
 imap-starttls: optional<boolean> (default to `false`)
+imap-insecure: optional<boolean> (default to `false`)
 imap-login: string
 imap-passwd-cmd: string
 
 smtp-host: string
 smtp-port: integer
 smtp-starttls: optional<boolean> (default to `false`)
+smtp-insecure: optional<boolean> (default to `false`)
 smtp-login: string
 smtp-passwd-cmd: string
 
@@ -58,6 +60,7 @@ section with a unique name.
 * `(imap|smtp)-host`: server hostname
 * `(imap|smtp)-port`: server port
 * `(imap|smtp)-starttls`: use STARTTLS instead of TLS/SSL
+* `(imap|smtp)-insecure`: allow invalid certificate, use with caution !
 * `(imap|smtp)-login`: account login
 * `(imap|smtp)-passwd-cmd`: shell command used to retrieved the account password. For eg:
   * Using [pass](https://www.passwordstore.org/): `pass show my-password`
