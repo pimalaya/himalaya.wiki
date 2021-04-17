@@ -1,11 +1,13 @@
 ## File
 
-Himalaya is customizable via a [TOML](https://toml.io/en/) file that can be
+Himalaya is customizable via a [TOML](https://toml.io/en/) file that should be
 located at:
 
 * `$XDG_CONFIG_HOME/himalaya/config.toml`
 * `$HOME/.config/himalaya/config.toml`
 * `$HOME/.himalayarc`
+
+It can be overridden by the argument `--config|-c`.
 
 The file should follow this format:
 
