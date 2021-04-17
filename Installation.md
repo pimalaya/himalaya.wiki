@@ -25,6 +25,12 @@ makepkg -isc
 
 *Thanks to [vestingz](https://github.com/vestingz) who created the repository.*
 
+## Using Nix
+
+```bash
+nix-env -if https://github.com/soywod/himalaya/archive/master.tar.gz
+```
+
 ## From sources
 
 First you need to install the Rust development environment (see the [rust
