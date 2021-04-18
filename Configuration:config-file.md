@@ -42,7 +42,6 @@ account-specific-settings
 * `(imap|smtp)-host`: server hostname [string]
 * `(imap|smtp)-port`: server port [number]
 * `(imap|smtp)-login`: account login [string]
-* `(imap|smtp)-passwd`: account password [string]
 * `(imap|smtp)-passwd-cmd`: shell command used to retrieved the account password [string]
 * `(imap|smtp)-starttls`: use STARTTLS instead of TLS/SSL [boolean]
 * `(imap|smtp)-insecure`: allow invalid certificates (for testing purpose) [boolean]
@@ -76,7 +75,7 @@ signature = "Regards,\nPaul DURANT\nSent from Outlook"
 imap-host = "outlook.office365.com"
 imap-port = 993
 imap-login = "pdurant@outlook.com"
-imap-passwd = "password"
+imap-passwd-cmd = "echo -n password"
 
 smtp-host = "smtp.office365.com"
 smtp-port = 587
