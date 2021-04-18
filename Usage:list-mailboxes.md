@@ -1,12 +1,14 @@
+![image](https://user-images.githubusercontent.com/10437171/104848169-0e432000-58e4-11eb-8410-05f0404c0d99.png)
+
 ## Usage
 
-### Plain
-
-```sh
-himalaya mailboxes
 ```
+himalaya mailboxes
 
-![image](https://user-images.githubusercontent.com/10437171/104848169-0e432000-58e4-11eb-8410-05f0404c0d99.png)
+FLAGS:
+    -h, --help       Prints help information
+    -V, --version    Prints version information
+```
 
 ### JSON
 

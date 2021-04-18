@@ -1,18 +1,34 @@
+![image](https://user-images.githubusercontent.com/10437171/115144003-8a1b4880-a04a-11eb-80d2-245027e28591.png)
+
 ## Usage
 
-### Plain
+```
+himalaya list [OPTIONS]
+
+FLAGS:
+    -h, --help       Prints help information
+    -V, --version    Prints version information
+
+OPTIONS:
+    -p, --page <INT>    Page number [default: 0]
+    -s, --size <INT>    Page size [default: 10]
+```
+
+For example:
 
 ```sh
 himalaya list
 
-# With a specific page size (default: 10)
+# With a specific page size
 himalaya list --page-size 20
 
-# With a specific page (default: 0)
+# With a specific page
 himalaya list --page 3
-```
 
-![image](https://user-images.githubusercontent.com/10437171/115128560-eba5cd80-9fde-11eb-8981-c67e7e019a43.png)
+# All emails without pagination
+himalaya list --page-size 0
+
+```
 
 ### JSON
 
