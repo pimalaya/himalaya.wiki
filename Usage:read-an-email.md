@@ -1,9 +1,9 @@
-```bash
-himalaya-read 
-Reads text bodies of a message
+![image](https://user-images.githubusercontent.com/10437171/115144559-99e85c00-a04d-11eb-8ab3-0e3e3d5b64c6.png)
 
-USAGE:
-    himalaya read [FLAGS] [OPTIONS] <UID>
+## Usage
+
+```
+himalaya read [FLAGS] [OPTIONS] <UID>
 
 FLAGS:
     -h, --help       Prints help information
@@ -17,7 +17,42 @@ ARGS:
     <UID>    Specifies the targetted message
 ```
 
-- `--mime-type plain` prints the text/plain part of a message
-- `--mime-type html` prints the text/html part of a message
-- `--raw` prints the raw message as utf8 string (`--mime-type` is not taken
-  into consideration there)
+For example:
+
+```sh
+himalaya read 42
+
+# Forcing text/html
+himalaya read --mime-type html 42
+
+# Raw message
+himalaya read --raw 42
+```
+
+### JSON
+
+```sh
+himalaya --output json read 42
+```
+
+The output follows this structure:
+
+```rust
+struct Response {
+    response: Content
+}
+
+struct Content {
+    content: String
+}
+```
+
+For example:
+
+```json
+{
+  "response": {
+    "content": "Body of the email in text/plain"
+  }
+}
+```

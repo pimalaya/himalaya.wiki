@@ -2,7 +2,7 @@
 
 ## Usage
 
-```sh
+```
 himalaya search [OPTIONS] <QUERY>...
 
 FLAGS:

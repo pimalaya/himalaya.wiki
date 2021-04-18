@@ -1,9 +1,3 @@
-<p align="center">
-  <a href="./Home">&lt;&lt; Home</a>
-  |
-  <a href="./Configuration">Configuration &gt;&gt;</a>
-</p>
-
 ## Pre-built binary
 
 This is the simpliest way to install Himalaya:
@@ -106,9 +100,3 @@ cargo build --release
 ```
 
 *Binaries are available in the `target/release` folder.*
-
-<p align="center">
-  <a href="./Home">&lt;&lt; Home</a>
-  |
-  <a href="./Configuration">Configuration &gt;&gt;</a>
-</p>
