@@ -15,10 +15,7 @@ source himalaya-completions.bash
 ## Usage
 
 ```
-Generates the completion script for the given shell
-
-USAGE:
-    himalaya completion <shell>
+himalaya completion <shell>
 
 FLAGS:
     -h, --help       Prints help information

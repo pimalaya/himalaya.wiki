@@ -1,0 +1,101 @@
+Himalaya takes its [TOML](https://toml.io/en/) configuration from one of those
+paths:
+
+* `$XDG_CONFIG_HOME/himalaya/config.toml`
+* `$HOME/.config/himalaya/config.toml`
+* `$HOME/.himalayarc`
+
+The configuration path can be forced with the argument `--config|-c`.
+
+The file should follow this format:
+
+```
+global-settings
+
+[account-name-1]:
+account-specific-settings
+
+[account-name-2]:
+account-specific-settings
+
+…
+```
+
+## Global settings
+
+* `name`: full name of the user [string]
+* `downloads-dir`: directory to use when downloading attachments [string]
+* `default-page-size`: default page size used for listing (0 = no pagination = all results) [number]
+* `signature`: signature to add at the bottom of all messages [string]
+* `notify-cmd`: command used to notify user when receiving a new message [string]
+
+*The `notify-cmd` accepts two string parameters: the sender and the subject.*
+
+## Account-specific settings
+
+* `name`: overrides the global `name` [string]
+* `downloads-dir`: overrides the global `downloads-dir` [string]
+* `default-page-size`: overrides the global `default-page-size` [number]
+* `signature`: overrides the global `signature` [string]
+* `default`: should take this account by default [boolean]
+* `email`: account's email address [string]
+* `(imap|smtp)-host`: server hostname [string]
+* `(imap|smtp)-port`: server port [number]
+* `(imap|smtp)-login`: account login [string]
+* `(imap|smtp)-passwd`: account password [string]
+* `(imap|smtp)-passwd-cmd`: shell command used to retrieved the account password [string]
+* `(imap|smtp)-starttls`: use STARTTLS instead of TLS/SSL [boolean]
+* `(imap|smtp)-insecure`: allow invalid certificates (for testing purpose) [boolean]
+
+## Example
+
+```toml
+name = "Paul DURANT"
+downloads-dir = "/home/pdurant/Downloads"
+default-page-size = 50
+signature = "Cordialement,\nPaul DURANT"
+
+[gmail]
+default = true
+email = "p.durant@gmail.com"
+
+imap-host = "imap.gmail.com"
+imap-port = 993
+imap-login = "p.durant@gmail.com"
+imap-passwd-cmd = "pass show gmail"
+
+smtp-host = "smtp.gmail.com"
+smtp-port = 465
+smtp-login = "p.durant@gmail.com"
+smtp-passwd-cmd = "pass show gmail"
+
+[outlook]
+default-page-size = 25
+signature = "Regards,\nPaul DURANT\nSent from Outlook"
+
+imap-host = "outlook.office365.com"
+imap-port = 993
+imap-login = "pdurant@outlook.com"
+imap-passwd = "password"
+
+smtp-host = "smtp.office365.com"
+smtp-port = 587
+smtp-starttls = true
+smtp-login = "pdurant@outlook.com"
+smtp-passwd-cmd = "echo password"
+
+[posteo]
+name = "Paul D."
+downloads-dir = "/home/pdurant/Downloads/posteo"
+email = "paul.durant@posteo.test"
+
+imap-host = "posteo.de"
+imap-port = 993
+imap-login = "paul.durant@posteo.com"
+imap-passwd-cmd = "security find-internet-password -gs posteo -w"
+
+smtp-host = "posteo.de"
+smtp-port = 465
+smtp-login = "paul.durant@posteo.com"
+smtp-passwd-cmd = "security find-internet-password -gs posteo -w"
+```

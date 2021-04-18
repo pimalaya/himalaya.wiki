@@ -1,0 +1,14 @@
+This is the simpliest way to install Himalaya:
+
+```sh
+# As root:
+curl -sSL https://raw.githubusercontent.com/soywod/himalaya/master/install.sh | sudo sh
+
+# As a regular user:
+curl -sSL https://raw.githubusercontent.com/soywod/himalaya/master/install.sh | PREFIX=~/.local sh
+```
+Those commands install the latest binary from the [GitHub
+releases](https://github.com/soywod/himalaya/releases) section.
+
+*Linux, OSX and Windows are supported. Note that some features may not work as
+expected on Windows.*
