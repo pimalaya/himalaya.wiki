@@ -1,5 +1,6 @@
 * [Installation](./Installation)
 * [Configuration](./Configuration)
+  * [Completions](./Configuration:completions)
   * [Note for Gmail users](./Configuration:note-for-gmail-users)
 * Usage
   * [List mailboxes](./Usage:list-mailboxes)
