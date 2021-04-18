@@ -34,4 +34,3 @@
   * [Autocomplete uids with jq + fzf](./Tips:autocomplete-uids-jq-fzf)
 * [License](https://github.com/soywod/himalaya/blob/master/LICENSE)
 * [Changelog](https://github.com/soywod/himalaya/blob/master/CHANGELOG.md)
-* [Credits](./Credits)
