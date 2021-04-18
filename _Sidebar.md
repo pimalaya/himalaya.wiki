@@ -30,6 +30,7 @@
     * [Add](./Usage:flag:add)
     * [Set](./Usage:flag:set)
     * [Remove](./Usage:flag:remove)
+* [Vim plugin](https://github.com/soywod/himalaya/tree/master/vim)
 * Tips
   * [Autocomplete uids with jq + fzf](./Tips:autocomplete-uids-jq-fzf)
 * [License](https://github.com/soywod/himalaya/blob/master/LICENSE)
