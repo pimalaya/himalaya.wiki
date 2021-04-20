@@ -29,6 +29,15 @@ account-specific-settings
 * `signature`: signature to add at the bottom of all messages [string]
 * `notify-cmd`: command used to notify user when receiving a new message [string]
 
+*The `signature` can be multiline. For example to add a separator as well do*
+```
+signature = """
+--
+Best regards,
+"""
+```
+*Alternatively add new lines with `\n`.*
+
 *The `notify-cmd` accepts two string parameters: the sender and the subject.*
 
 ## Account-specific settings
