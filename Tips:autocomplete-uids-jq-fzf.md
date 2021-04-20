@@ -14,7 +14,7 @@ complete -f -c himalaya -n "__fish_seen_subcommand_from copy delete read reply" 
 
 *[Source](https://github.com/soywod/himalaya/issues/101#issuecomment-821824084)*
 
-## Fish shell mailbox completion
+## Fish shell mailbox completion
 
 ```sh
 complete -f -c himalaya -s  m -l mailbox -a "(himalaya -o json mailboxes | jq -r '.response[].name')"
