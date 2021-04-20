@@ -9,7 +9,7 @@ himalaya -o json list | jq '.response[].uid' | fzf
 ## Fish shell uid completion
 
 ```sh
-complete -f -c himalaya -n "__fish_seen_subcommand_from copy delete read reply" -a "(himalaya -o json list | jq -r '.response[]| [.uid, .sender + \" ✹ \" + .subject]|@tsv')"
+complete -k -f -c himalaya -n "__fish_seen_subcommand_from copy c delete d read r reply" -a "(himalaya -o json list | jq -r '.response[]| [.uid, .sender + \" ✹ \" + .subject]|@tsv')"
 ```
 
 *[Source](https://github.com/soywod/himalaya/issues/101#issuecomment-821824084)*
@@ -17,5 +17,5 @@ complete -f -c himalaya -n "__fish_seen_subcommand_from copy delete read reply" 
 ## Fish shell mailbox completion
 
 ```sh
-complete -f -c himalaya -s  m -l mailbox -a "(himalaya -o json mailboxes | jq -r '.response[].name')"
+complete -k -f -c himalaya -s m -l mailbox -a "(himalaya -o json mailboxes | jq -r '.response[].name')"
 ```
