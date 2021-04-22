@@ -27,7 +27,8 @@ account-specific-settings
 * `downloads-dir`: directory to use when downloading attachments [string]
 * `default-page-size`: default page size used for listing (0 = no pagination = all results) [number]
 * `signature`: signature to add at the bottom of all messages [string]
-* `notify-cmd`: command used to notify user when receiving a new message [string]
+* `notify-cmd`: shell command used to notify user when receiving a new message [string]
+* `idle-hook-cmds`: shell commands to execute when changes occur on the server [array]
 
 *The `signature` can be multiline. For example to add a separator as well do*
 ```
@@ -50,10 +51,10 @@ Best regards,
 * `email`: account's email address [string]
 * `(imap|smtp)-host`: server hostname [string]
 * `(imap|smtp)-port`: server port [number]
-* `(imap|smtp)-login`: account login [string]
-* `(imap|smtp)-passwd-cmd`: shell command used to retrieved the account password [string]
 * `(imap|smtp)-starttls`: use STARTTLS instead of TLS/SSL [boolean]
 * `(imap|smtp)-insecure`: allow invalid certificates (for testing purpose) [boolean]
+* `(imap|smtp)-login`: account login [string]
+* `(imap|smtp)-passwd-cmd`: shell command used to retrieved the account password [string]
 
 ## Example
 
@@ -62,6 +63,7 @@ name = "Paul DURANT"
 downloads-dir = "/home/pdurant/Downloads"
 default-page-size = 50
 signature = "Cordialement,\nPaul DURANT"
+idle-hook-cmds = ["mbsync -a"]
 
 [gmail]
 default = true
@@ -79,7 +81,11 @@ smtp-passwd-cmd = "pass show gmail"
 
 [outlook]
 default-page-size = 25
-signature = "Regards,\nPaul DURANT\nSent from Outlook"
+signature = """
+Regards,
+Paul DURANT
+Sent from Outlook
+"""
 
 imap-host = "outlook.office365.com"
 imap-port = 993
