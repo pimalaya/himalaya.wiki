@@ -20,7 +20,7 @@ Description=Himalaya new emails notifier
 [Service]
 ExecStart=himalaya idle
 Restart=always
-RestartSec=5
+RestartSec=10
 
 [Install]
 WantedBy=multi-user.target
@@ -30,6 +30,9 @@ WantedBy=multi-user.target
 systemctl --user enable himalaya.service
 systemctl --user start  himalaya.service
 ```
+
+*The idle mode is refreshed every 5 mins. If you loose your network connection,
+the service will restart within 5 mins maximum.*
 
 ## Usage
 
