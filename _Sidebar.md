@@ -33,5 +33,6 @@
 * [Vim plugin](https://github.com/soywod/himalaya/tree/master/vim)
 * Tips
   * [Autocomplete uids with jq + fzf](./Tips:autocomplete-uids-jq-fzf)
+  * [Debug and logs](./Tips:debug-and-logs)
 * [License](https://github.com/soywod/himalaya/blob/master/LICENSE)
 * [Changelog](https://github.com/soywod/himalaya/blob/master/CHANGELOG.md)
