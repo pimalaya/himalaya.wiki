@@ -19,3 +19,9 @@ complete -k -f -c himalaya -n "__fish_seen_subcommand_from copy c delete d read 
 ```sh
 complete -k -f -c himalaya -s m -l mailbox -a "(himalaya -o json mailboxes | jq -r '.response[].name')"
 ```
+
+## Vim/Neovim write mail highlighting when using CLI
+
+```vim
+au BufRead,BufNewFile *.msg setfiletype mail
+```
