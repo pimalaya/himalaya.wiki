@@ -32,7 +32,8 @@
     * [Remove](./Usage:flag:remove)
 * [Vim plugin](https://github.com/soywod/himalaya/tree/master/vim)
 * Tips
-  * [Autocomplete uids with jq + fzf](./Tips:autocomplete-uids-jq-fzf)
   * [Debug and logs](./Tips:debug-and-logs)
+  * [Autocomplete uids with jq + fzf](./Tips:autocomplete-uids-jq-fzf)
+  * [Offline usage with isync + dovecot](./Tips:offline-with-isync-dovecot)
 * [License](https://github.com/soywod/himalaya/blob/master/LICENSE)
 * [Changelog](https://github.com/soywod/himalaya/blob/master/CHANGELOG.md)
