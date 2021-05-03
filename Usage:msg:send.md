@@ -18,6 +18,7 @@ For example:
 ```sh
 himalaya send -- From: test@mail.com\r\n\r\nHello
 
-# Save to the specified mailbox
-himalaya send -- From: test@mail.com\r\n\r\nHello
+# Using stdin
+himalaya send < my-template.mail
+cat my-template.mail | himalaya send
 ```
