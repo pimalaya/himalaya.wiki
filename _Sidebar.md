@@ -6,8 +6,6 @@
 * Setup
   * [Config file](./Configuration:config-file)
   * [Completion](./Configuration:completion)
-* Troubleshooting
-  * [Gmail invalid credentials](./Troubleshooting:gmail-credentials)
 * Usage
   * Mailbox
     * [List](./Usage:mbox:list)
@@ -30,7 +28,12 @@
     * [Add](./Usage:flag:add)
     * [Set](./Usage:flag:set)
     * [Remove](./Usage:flag:remove)
-* [Vim plugin](https://github.com/soywod/himalaya/tree/master/vim)
+* User interfaces
+  * [Vim plugin](https://github.com/soywod/himalaya/tree/master/vim)
+  * [Emacs plugin [WIP]](https://github.com/soywod/himalaya/issues/142)
+  * [TUI [WIP]](https://github.com/soywod/himalaya/issues/24)
+* Troubleshooting
+  * [Gmail invalid credentials](./Troubleshooting:gmail-credentials)
 * Tips
   * [Debug and logs](./Tips:debug-and-logs)
   * [Autocomplete uids with jq + fzf](./Tips:autocomplete-uids-jq-fzf)
