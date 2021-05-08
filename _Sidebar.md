@@ -36,7 +36,8 @@
   * [Gmail invalid credentials](./Troubleshooting:gmail-credentials)
 * Tips
   * [Debug and logs](./Tips:debug-and-logs)
-  * [Autocomplete uids with jq + fzf](./Tips:autocomplete-uids-jq-fzf)
   * [Offline usage with isync + dovecot](./Tips:offline-with-isync-dovecot)
+  * [New messages counter with jq + systemd](./Tips:new-msgs-counter)
+  * [Autocomplete uids with jq + fzf](./Tips:autocomplete-uids-jq-fzf)
 * [License](https://github.com/soywod/himalaya/blob/master/LICENSE)
 * [Changelog](https://github.com/soywod/himalaya/blob/master/CHANGELOG.md)
