@@ -28,7 +28,7 @@ account-specific-settings
 * `default-page-size`: default page size used for listing (0 = no pagination = all results) [number]
 * `signature`: signature to add at the bottom of all messages [string]
 * `notify-cmd`: shell command used to notify user when receiving a new message [string]
-* `idle-hook-cmds`: shell commands to execute when changes occur on the server [array]
+* `watch-cmds`: shell commands to execute when changes occur on the server [array]
 
 *The `signature` can be multiline. For example to add a separator as well do*
 ```
@@ -47,6 +47,7 @@ Best regards,
 * `downloads-dir`: overrides the global `downloads-dir` [string]
 * `default-page-size`: overrides the global `default-page-size` [number]
 * `signature`: overrides the global `signature` [string]
+* `watch-cmds`: overrides the global `watch-cmds` [array]
 * `default`: should take this account by default [boolean]
 * `email`: account's email address [string]
 * `(imap|smtp)-host`: server hostname [string]
@@ -63,7 +64,7 @@ name = "Paul DURANT"
 downloads-dir = "/home/pdurant/Downloads"
 default-page-size = 50
 signature = "Cordialement,\nPaul DURANT"
-idle-hook-cmds = ["mbsync -a"]
+watch-cmds = ["mbsync -a"]
 
 [gmail]
 default = true

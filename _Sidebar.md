@@ -23,7 +23,8 @@
     * [Send](./Usage:msg:send)
     * [Download attachments](./Usage:msg:attachments)
     * [Generate template](./Usage:msg:template)
-    * [Idle (notifier)](./Usage:msg:idle)
+    * [Notify](./Usage:msg:notify)
+    * [Watch](./Usage:msg:watch)
   * Flag
     * [Add](./Usage:flag:add)
     * [Set](./Usage:flag:set)
