@@ -1,9 +1,14 @@
-If you already have [Nix](https://serokell.io/blog/what-is-nix) installed (without Flakes), run the following command
+If you already have [Nix](https://serokell.io/blog/what-is-nix) installed, run the following command
 to install Himalaya to your home directory:
 
 ```sh
+# Without Flakes
 nix-env -if https://github.com/soywod/himalaya/archive/master.tar.gz
 # Or, `nix-env -if .` from within the source tree checkout
+
+# With Flakes (and the `nix profile` command)
+nix profile install github:soywod/himalaya
+# Or, `nix profile install` from within the source tree checkout
 ```
 
 Alternatively, if you use Nix with [Flakes](https://nixos.wiki/wiki/Flakes) enabled,
