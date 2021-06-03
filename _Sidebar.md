@@ -1,7 +1,7 @@
 * Installation
   * [From binary](./Installation:from-binary)
   * [Using Nix](./Installation:using-nix)
-  * [From AUR](./Installation:from-aur)
+  * [For Arch Linux](./Installation:for-Arch-Linux)
   * [From sources](./Installation:from-sources)
 * Setup
   * [Config file](./Configuration:config-file)
