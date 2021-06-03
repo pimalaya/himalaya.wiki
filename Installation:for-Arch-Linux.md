@@ -1,4 +1,12 @@
-This installation mode is dedicated to Arch users. It compiles sources and
+This installation mode is dedicated to Arch users.
+
+You can install `himalaya` from the community repository:
+
+```sh
+pacman -S himalaya
+```
+
+Or you can use the AUR package which compiles sources and
 installs the binary on your system:
 
 ```sh
