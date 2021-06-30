@@ -1,5 +1,6 @@
 * Installation
   * [From binary](./Installation:from-binary)
+  * [Using Brew](./Installation:using-brew)
   * [Using Nix](./Installation:using-nix)
   * [For Arch Linux](./Installation:for-Arch-Linux)
   * [From sources](./Installation:from-sources)
