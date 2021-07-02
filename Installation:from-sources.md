@@ -21,3 +21,13 @@ cargo build --release
 ```
 
 *Binaries are available in the `target/release` folder.*
+
+# Troubleshooting
+
+### error: could not compile `autocfg`
+
+On aarch64, compiling autocfg will exhaust all available memory and rustcc will be killed by OS. You need to update `llvm-libs` to the latest version to solve this problem. This is a [llvm bug](https://github.com/ziglang/zig/issues/8597#issuecomment-857371319).
+
+### error: failed to run custom build command for `openssl-sys v0.9.63`
+
+Install `openssl-devel` or `openssl-dev`.
