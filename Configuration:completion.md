@@ -2,6 +2,8 @@ To set up the completion, you need to execute the command `completion`. This
 command prints a generated script to the stdout. You will have to manually save
 and source it. For example:
 
+### Bash
+
 ```sh
 himalaya completion bash > himalaya-completions.bash
 ```
@@ -10,6 +12,13 @@ himalaya completion bash > himalaya-completions.bash
 # ~/.bashrc
 
 source himalaya-completions.bash
+```
+
+### Fish
+
+```sh
+himalaya completion fish > himalaya.fish
+mv himalaya.fish ~/.config/fish/completions/
 ```
 
 ## Usage
