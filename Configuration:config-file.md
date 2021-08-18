@@ -57,6 +57,8 @@ Best regards,
 * `(imap|smtp)-login`: account login [string]
 * `(imap|smtp)-passwd-cmd`: shell command used to retrieved the account password [string]
 
+*Warning: if you use `echo` to display your password with `imap-passwd-cmd` or `smtp-passwd-cmd`, do not forget to escape it. Special chars may be interpreted wrongly by the shell. See [#189](https://github.com/soywod/himalaya/issues/189).*
+
 ## Example
 
 ```toml
