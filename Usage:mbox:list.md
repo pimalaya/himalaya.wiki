@@ -20,13 +20,13 @@ The output follows this structure:
 
 ```rust
 struct Response {
-    response: Vec<Mbox>
+    response: Mbox[],
 }
 
 struct Mbox {
-    delim: String,
-    name: String,
-    attributes: Vec<String>,
+    delim: string,
+    name: string,
+    attributes: string[],
 }
 ```
 
@@ -38,14 +38,13 @@ For example:
     {
       "delim": ".",
       "name": "INBOX",
-      "attributes": []
+      "attributes": ["\HasNoChildren"]
     },
     {
       "delim": ".",
       "name": "Archives.2020",
-      "attributes": []
-    },
-    "…"
+      "attributes": ["\HasNoChildren", "\Sent"]
+    }
   ]
 }
 ```

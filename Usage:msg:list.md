@@ -11,7 +11,7 @@ FLAGS:
 
 OPTIONS:
     -p, --page <INT>    Page number [default: 0]
-    -s, --size <INT>    Page size [default: 10]
+    -s, --size <INT>    Page size
 ```
 
 For example:
@@ -40,18 +40,18 @@ The output follows this structure:
 
 ```rust
 struct Response {
-    response: Vec<Msg>
+    response: Msg[]
 }
 
 struct Msg {
-    uid: u32,
-    flags: Vec<Flag>,
-    subject: String,
-    sender: String,
-    date: DateTime,
+    id: number,
+    flags: Flag[],
+    subject: string,
+    sender: string,
+    date: string,
 }
 
-pub enum Flag {
+enum Flag {
     Seen,
     Answered,
     Flagged,
@@ -59,7 +59,7 @@ pub enum Flag {
     Draft,
     Recent,
     MayCreate,
-    Custom(String),
+    Custom(string),
 }
 ```
 
@@ -69,20 +69,19 @@ For example:
 {
   "response": [
     {
-      "uid": 1234,
+      "id": 1234,
       "flags": ["NonJunk"],
       "subject": "Mail subject",
       "sender": "The Sender",
       "date": "2021-04-18 11:35:33"
     },
     {
-      "uid": 6789,
+      "id": 6789,
       "flags": ["Seen"],
       "subject": "Mail subject 2",
       "sender": "The Sender 2",
       "date": "2021-04-19 14:16:31"
     }
-    "…"
   ]
 }
 ```

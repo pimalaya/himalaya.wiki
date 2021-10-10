@@ -23,17 +23,17 @@ account-specific-settings
 
 ## Global settings
 
-* `name`: full name of the user [string]
+* `name`: full display name of the user [string]
 * `downloads-dir`: directory to use when downloading attachments [string]
-* `default-page-size`: default page size used for listing (0 = no pagination = all results) [number]
+* `signature-delimiter`: override the default signature delimiter "-- \n" [string]
 * `signature`: signature to add at the bottom of all messages [string]
+* `default-page-size`: default page size used for listing (0 = no pagination = all results) [number]
 * `notify-cmd`: shell command used to notify user when receiving a new message [string]
 * `watch-cmds`: shell commands to execute when changes occur on the server [array]
 
 *The `signature` can be multiline. For example to add a separator as well do*
 ```
 signature = """
---
 Best regards,
 """
 ```
@@ -45,8 +45,9 @@ Best regards,
 
 * `name`: overrides the global `name` [string]
 * `downloads-dir`: overrides the global `downloads-dir` [string]
-* `default-page-size`: overrides the global `default-page-size` [number]
+* `signature-delimiter`: overrides the global `signature-delimiter` [string]
 * `signature`: overrides the global `signature` [string]
+* `default-page-size`: overrides the global `default-page-size` [number]
 * `watch-cmds`: overrides the global `watch-cmds` [array]
 * `default`: should take this account by default [boolean]
 * `email`: account's email address [string]
@@ -63,9 +64,9 @@ Best regards,
 
 ```toml
 name = "Paul DURANT"
-downloads-dir = "/home/pdurant/Downloads"
-default-page-size = 50
+downloads-dir = "~/Downloads"
 signature = "Cordialement,\nPaul DURANT"
+default-page-size = 50
 watch-cmds = ["mbsync -a"]
 
 [gmail]
@@ -103,7 +104,7 @@ smtp-passwd-cmd = "echo password"
 
 [posteo]
 name = "Paul D."
-downloads-dir = "/home/pdurant/Downloads/posteo"
+downloads-dir = "~/Downloads/posteo"
 email = "paul.durant@posteo.test"
 
 imap-host = "posteo.de"

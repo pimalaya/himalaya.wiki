@@ -24,12 +24,13 @@ mv himalaya.fish ~/.config/fish/completions/
 ## Usage
 
 ```
-himalaya completion <shell>
+USAGE:
+    himalaya completion <shell>
 
 FLAGS:
     -h, --help       Prints help information
     -V, --version    Prints version information
 
 ARGS:
-    <shell>     [possible values: bash, zsh, fish]
+    <shell>     [possible values: zsh, bash, fish, powershell, elvish]
 ```
