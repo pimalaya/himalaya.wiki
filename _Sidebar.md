@@ -38,6 +38,7 @@
   * [Gmail invalid credentials](./Troubleshooting:gmail-credentials)
 * Tips
   * [Debug and logs](./Tips:debug-and-logs)
+  * [Disable colors](./Tips:disable-colors)
   * [Offline usage](./Tips:offline-with-isync-dovecot)
   * [New messages counter](./Tips:new-msgs-counter)
   * [Autocomplete uids](./Tips:autocomplete-uids-jq-fzf)
