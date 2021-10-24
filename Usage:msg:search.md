@@ -10,8 +10,14 @@ FLAGS:
     -V, --version    Prints version information
 
 OPTIONS:
-    -p, --page <INT>    Page number [default: 0]
-    -s, --size <INT>    Page size [default: 10]
+    -w, --max-width <INT>    
+            Defines a maximum width for the table
+
+    -p, --page <INT>         
+            Page number [default: 0]
+
+    -s, --size <INT>         
+            Page size
 ```
 
 Himalaya uses the IMAP query system from the

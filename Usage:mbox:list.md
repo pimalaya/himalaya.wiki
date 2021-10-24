@@ -8,6 +8,9 @@ himalaya mailboxes
 FLAGS:
     -h, --help       Prints help information
     -V, --version    Prints version information
+
+OPTIONS:
+    -w, --max-width <INT>    Defines a maximum width for the table
 ```
 
 ### JSON

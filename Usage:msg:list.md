@@ -10,8 +10,9 @@ FLAGS:
     -V, --version    Prints version information
 
 OPTIONS:
-    -p, --page <INT>    Page number [default: 0]
-    -s, --size <INT>    Page size
+    -w, --max-width <INT>    Defines a maximum width for the table
+    -p, --page <INT>         Page number [default: 0]
+    -s, --size <INT>         Page size
 ```
 
 For example:
