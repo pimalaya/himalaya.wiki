@@ -28,18 +28,22 @@ account-specific-settings
 * `signature-delimiter`: override the default signature delimiter "-- \n" [string]
 * `signature`: signature to add at the bottom of all messages [string]
 * `default-page-size`: default page size used for listing (0 = no pagination = all results) [number]
+* `inbox-folder`: overrides the default "INBOX" folder name [string]
+* `sent-folder`: overrides the default "Sent" folder name [string]
+* `draft-folder`: overrides the default "Drafts" folder name [string]
 * `notify-cmd`: shell command used to notify user when receiving a new message [string]
 * `watch-cmds`: shell commands to execute when changes occur on the server [array]
 
-*The `signature` can be multiline. For example to add a separator as well do*
-```
+*Note: the `notify-cmd` accepts two string parameters: the sender and the subject.*
+
+*Note: the `signature` supports [multiline](https://toml.io/en/):*
+
+```toml
 signature = """
-Best regards,
+Thank you,
+Regards,
 """
 ```
-*Alternatively add new lines with `\n`.*
-
-*The `notify-cmd` accepts two string parameters: the sender and the subject.*
 
 ## Account-specific settings
 
@@ -48,6 +52,9 @@ Best regards,
 * `signature-delimiter`: overrides the global `signature-delimiter` [string]
 * `signature`: overrides the global `signature` [string]
 * `default-page-size`: overrides the global `default-page-size` [number]
+* `inbox-folder`: overrides the global `inbox-folder` [string]
+* `send-folder`: overrides the global `send-folder` [string]
+* `draft-folder`: overrides the global `draft-folder` [string]
 * `watch-cmds`: overrides the global `watch-cmds` [array]
 * `default`: should take this account by default [boolean]
 * `email`: account's email address [string]
