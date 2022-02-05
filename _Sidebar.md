@@ -1,9 +1,10 @@
 * Installation
-  * [From binary](./Installation:from-binary)
-  * [Using Brew](./Installation:using-brew)
-  * [Using Nix](./Installation:using-nix)
-  * [For Arch Linux](./Installation:for-Arch-Linux)
-  * [From sources](./Installation:from-sources)
+  * [Arch Linux](./Installation:arch-linux)
+  * [Homebrew](./Installation:homebrew)
+  * [Cargo](./Installation:cargo)
+  * [Nix](./Installation:nix)
+  * [Binary](./Installation:binary)
+  * [Sources](./Installation:sources)
 * Setup
   * [Config file](./Configuration:config-file)
   * [Completion](./Configuration:completion)
