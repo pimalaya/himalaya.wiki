@@ -43,5 +43,6 @@
   * [Offline usage](./Tips:offline-with-isync-dovecot)
   * [New messages counter](./Tips:new-msgs-counter)
   * [Autocomplete uids](./Tips:autocomplete-uids-jq-fzf)
+* [Contributing](https://github.com/soywod/himalaya/blob/master/CONTRIBUTING.md)
 * [License](https://github.com/soywod/himalaya/blob/master/LICENSE)
 * [Changelog](https://github.com/soywod/himalaya/blob/master/CHANGELOG.md)
