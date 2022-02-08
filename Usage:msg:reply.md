@@ -21,15 +21,19 @@ Once you exit your editor, you will be prompt the action to do with this draft:
 ## Usage
 
 ```
-himalaya reply [FLAGS] <UID>
+himalaya reply [FLAGS] [OPTIONS] <SEQ>
 
 FLAGS:
+    -e, --encrypt    Encrypts the message
     -h, --help       Prints help information
-    -a, --all        Includes all recipients
+    -A, --all        Includes all recipients
     -V, --version    Prints version information
 
+OPTIONS:
+    -a, --attachment <PATH>...    Adds attachment to the message
+
 ARGS:
-    <UID>    Specifies the targetted message
+    <SEQ>    Specifies the targetted message
 ```
 
 For example:

@@ -24,6 +24,7 @@ Once you exit your editor, you will be prompt the action to do with this draft:
 himalaya write [OPTIONS]
 
 FLAGS:
+    -e, --encrypt    Encrypts the message
     -h, --help       Prints help information
     -V, --version    Prints version information
 

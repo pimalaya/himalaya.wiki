@@ -21,14 +21,18 @@ Once you exit your editor, you will be prompt the action to do with this draft:
 ## Usage
 
 ```
-himalaya forward <UID>
+himalaya forward [FLAGS] [OPTIONS] <SEQ>
 
 FLAGS:
+    -e, --encrypt    Encrypts the message
     -h, --help       Prints help information
     -V, --version    Prints version information
 
+OPTIONS:
+    -a, --attachment <PATH>...    Adds attachment to the message
+
 ARGS:
-    <UID>    Specifies the targetted message
+    <SEQ>    Specifies the targetted message
 ```
 
 For example:

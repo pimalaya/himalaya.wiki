@@ -66,6 +66,10 @@ Regards,
 * `(imap|smtp)-insecure`: allow invalid certificates (for testing purpose) [boolean]
 * `(imap|smtp)-login`: account login [string]
 * `(imap|smtp)-passwd-cmd`: shell command used to retrieved the account password [string]
+* `pgp-encrypt-cmd`: shell command used to encrypt messages [string]<br>
+*Experimental*: the command should be a script that takes 2 parameters: the email of the recipient and the temporary path containing the message to encrypt. Example with [GPG](https://gnupg.org/): `gpg -o - -eqar`
+* `pgp-decrypt-cmd`: shell command used to decrypt messages [string]<br>
+*Experimental*: the command should be a script that takes 1 parameter: the temporary path containing the message to decrypt. Example with [GPG](https://gnupg.org/): `gpg -dq`.
 
 *Warning: if you use `echo` to display your password with `imap-passwd-cmd` or `smtp-passwd-cmd`, do not forget to escape it. Special chars may be interpreted wrongly by the shell. See [#189](https://github.com/soywod/himalaya/issues/189).*
 
