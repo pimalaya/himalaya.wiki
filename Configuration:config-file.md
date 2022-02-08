@@ -32,6 +32,7 @@ account-specific-settings
 * `sent-folder`: overrides the default "Sent" folder name [string]
 * `draft-folder`: overrides the default "Drafts" folder name [string]
 * `notify-cmd`: shell command used to notify user when receiving a new message [string]
+* `notify-query`: IMAP query used by `notify-cmd` to check new messages (default = `"NEW"`) [string]
 * `watch-cmds`: shell commands to execute when changes occur on the server [array]
 
 *Note: the `notify-cmd` accepts two string parameters: the sender and the subject.*
@@ -55,6 +56,7 @@ Regards,
 * `inbox-folder`: overrides the global `inbox-folder` [string]
 * `send-folder`: overrides the global `send-folder` [string]
 * `draft-folder`: overrides the global `draft-folder` [string]
+* `notify-query`: overrides the global `notify-query` [string]
 * `watch-cmds`: overrides the global `watch-cmds` [array]
 * `default`: should take this account by default [boolean]
 * `email`: account's email address [string]
