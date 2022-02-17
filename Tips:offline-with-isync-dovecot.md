@@ -184,7 +184,7 @@ We need to create 2 different Himalaya accounts:
 
 name = "Clément DOUIN"
 downloads-dir = "/home/soywod/Downloads"
-watch-cmds = ["mbsync -c ~/.config/mbsync/mbsyncrc -V gmail"]
+watch-cmds = ["mbsync posteo"]
 
 [posteo]
 default = true
