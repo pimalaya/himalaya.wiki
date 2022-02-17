@@ -184,7 +184,7 @@ We need to create 2 different Himalaya accounts:
 
 name = "Clément DOUIN"
 downloads-dir = "/home/soywod/Downloads"
-idle-hook-cmds = ["mbsync posteo"] # Trigger the sync on idle notification
+watch-cmds = ["mbsync -c ~/.config/mbsync/mbsyncrc -V gmail"]
 
 [posteo]
 default = true
