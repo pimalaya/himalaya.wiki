@@ -21,7 +21,7 @@ Once you exit your editor, you will be prompt the action to do with this draft:
 ## Usage
 
 ```
-himalaya write [OPTIONS]
+himalaya write [FLAGS] [OPTIONS]
 
 FLAGS:
     -e, --encrypt    Encrypts the message

@@ -1,32 +1,35 @@
-Himalaya takes its [TOML](https://toml.io/en/) configuration from one of those
-paths:
+Himalaya takes its [TOML](https://toml.io/en/) configuration from one
+of those paths:
 
 * `$XDG_CONFIG_HOME/himalaya/config.toml`
 * `$HOME/.config/himalaya/config.toml`
 * `$HOME/.himalayarc`
 
-The configuration path can be forced with the argument `--config|-c`.
+The configuration path can be overridden with the argument
+`--config|-c`.
 
 The file should follow this format:
 
 ```
-global-settings
+global-config
 
 [account-name-1]:
-account-specific-settings
+account-config
+backend-config
 
 [account-name-2]:
-account-specific-settings
+account-config
+backend-config
 
 …
 ```
 
-## Global settings
+## Global config
 
 * `name`: full display name of the user [string]
 * `downloads-dir`: directory to use when downloading attachments [string]
-* `signature-delimiter`: override the default signature delimiter "-- \n" [string]
 * `signature`: signature to add at the bottom of all messages [string]
+* `signature-delimiter`: override the default signature delimiter "-- \n" [string]
 * `default-page-size`: default page size used for listing (0 = no pagination = all results) [number]
 * `inbox-folder`: overrides the default "INBOX" folder name [string]
 * `sent-folder`: overrides the default "Sent" folder name [string]
@@ -35,7 +38,8 @@ account-specific-settings
 * `notify-query`: IMAP query used by `notify-cmd` to check new messages (default = `"NEW"`) [string]
 * `watch-cmds`: shell commands to execute when changes occur on the server [array]
 
-*Note: the `notify-cmd` accepts two string parameters: the sender and the subject.*
+*Note: the `notify-cmd` accepts two string parameters: the sender and
+the subject.*
 
 *Note: the `signature` supports [multiline](https://toml.io/en/):*
 
@@ -46,7 +50,7 @@ Regards,
 """
 ```
 
-## Account-specific settings
+## Account config
 
 * `name`: overrides the global `name` [string]
 * `downloads-dir`: overrides the global `downloads-dir` [string]
@@ -60,18 +64,39 @@ Regards,
 * `watch-cmds`: overrides the global `watch-cmds` [array]
 * `default`: should take this account by default [boolean]
 * `email`: account's email address [string]
-* `(imap|smtp)-host`: server hostname [string]
-* `(imap|smtp)-port`: server port [number]
-* `(imap|smtp)-starttls`: use STARTTLS instead of TLS/SSL [boolean]
-* `(imap|smtp)-insecure`: allow invalid certificates (for testing purpose) [boolean]
-* `(imap|smtp)-login`: account login [string]
-* `(imap|smtp)-passwd-cmd`: shell command used to retrieved the account password [string]
+* `smtp-host`: server hostname [string]
+* `smtp-port`: server port [number]
+* `smtp-starttls`: use STARTTLS instead of TLS/SSL [boolean]
+* `smtp-insecure`: allow invalid certificates (for testing purpose) [boolean]
+* `smtp-login`: account login [string]
+* `smtp-passwd-cmd`: shell command used to retrieved the account password [string]
 * `pgp-encrypt-cmd`: shell command used to encrypt messages [string]<br>
 *Experimental*: the command should be a script that takes 2 parameters: the email of the recipient and the temporary path containing the message to encrypt. Example with [GPG](https://gnupg.org/): `gpg -o - -eqar`
 * `pgp-decrypt-cmd`: shell command used to decrypt messages [string]<br>
 *Experimental*: the command should be a script that takes 1 parameter: the temporary path containing the message to decrypt. Example with [GPG](https://gnupg.org/): `gpg -dq`.
 
-*Warning: if you use `echo` to display your password with `imap-passwd-cmd` or `smtp-passwd-cmd`, do not forget to escape it. Special chars may be interpreted wrongly by the shell. See [#189](https://github.com/soywod/himalaya/issues/189).*
+*Warning: if you use `echo` to display your password with
+`imap-passwd-cmd` or `smtp-passwd-cmd`, do not forget to escape
+it. Special chars may be interpreted wrongly by the shell. See
+[#189](https://github.com/soywod/himalaya/issues/189).*
+
+## Backend config
+
+The backend attached to an account can be chosen by specifying one of
+this backend config:
+
+### IMAP
+
+* `imap-host`: server hostname [string]
+* `imap-port`: server port [number]
+* `imap-starttls`: use STARTTLS instead of TLS/SSL [boolean]
+* `imap-insecure`: allow invalid certificates (for testing purpose) [boolean]
+* `imap-login`: account login [string]
+* `imap-passwd-cmd`: shell command used to retrieved the account password [string]
+
+### Maildir
+
+* `maildir-dir`: path to the root directory [path]
 
 ## Example
 
@@ -86,15 +111,15 @@ watch-cmds = ["mbsync -a"]
 default = true
 email = "p.durant@gmail.com"
 
-imap-host = "imap.gmail.com"
-imap-port = 993
-imap-login = "p.durant@gmail.com"
-imap-passwd-cmd = "pass show gmail"
-
 smtp-host = "smtp.gmail.com"
 smtp-port = 465
 smtp-login = "p.durant@gmail.com"
 smtp-passwd-cmd = "pass show gmail"
+
+imap-host = "imap.gmail.com"
+imap-port = 993
+imap-login = "p.durant@gmail.com"
+imap-passwd-cmd = "pass show gmail"
 
 [outlook]
 default-page-size = 25
@@ -104,29 +129,26 @@ Paul DURANT
 Sent from Outlook
 """
 
-imap-host = "outlook.office365.com"
-imap-port = 993
-imap-login = "pdurant@outlook.com"
-imap-passwd-cmd = "echo -n password"
-
 smtp-host = "smtp.office365.com"
 smtp-port = 587
 smtp-starttls = true
 smtp-login = "pdurant@outlook.com"
-smtp-passwd-cmd = "echo password"
+smtp-passwd-cmd = "security find-internet-password -gs outlook -w"
 
-[posteo]
+imap-host = "outlook.office365.com"
+imap-port = 993
+imap-login = "pdurant@outlook.com"
+imap-passwd-cmd = "security find-internet-password -gs outlook -w"
+
+[posteo-local]
 name = "Paul D."
 downloads-dir = "~/Downloads/posteo"
-email = "paul.durant@posteo.test"
-
-imap-host = "posteo.de"
-imap-port = 993
-imap-login = "paul.durant@posteo.com"
-imap-passwd-cmd = "security find-internet-password -gs posteo -w"
+email = "paul.durant@localhost"
 
 smtp-host = "posteo.de"
 smtp-port = 465
 smtp-login = "paul.durant@posteo.com"
 smtp-passwd-cmd = "security find-internet-password -gs posteo -w"
+
+maildir-dir = "~/Maildir"
 ```

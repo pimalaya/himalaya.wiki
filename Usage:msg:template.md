@@ -5,7 +5,7 @@ Generates a message template.
 ## Usage
 
 ```
-himalaya template [SUBCOMMAND]
+himalaya template <SUBCOMMAND>
 
 FLAGS:
     -h, --help       Prints help information
@@ -16,6 +16,8 @@ SUBCOMMANDS:
     help       Prints this message or the help of the given subcommand(s)
     new        Generates a new message template
     reply      Generates a reply message template
+    save       Saves a message based on the given template
+    send       Sends a message based on the given template
 ```
 
 For example:

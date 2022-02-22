@@ -3,15 +3,15 @@
 ## Usage
 
 ```
-himalaya move <UID> [TARGET]
+himalaya move <SEQ> <TARGET>
 
 FLAGS:
     -h, --help       Prints help information
     -V, --version    Prints version information
 
 ARGS:
-    <UID>       Specifies the targetted message
-    <TARGET>    Specifies the targetted mailbox
+    <SEQ>       Specifies the targetted message
+    <TARGET>    Specifies the targeted mailbox
 ```
 
 For example:

@@ -3,7 +3,7 @@
 ## Usage
 
 ```
-himalaya mailboxes
+himalaya mailboxes [OPTIONS]
 
 FLAGS:
     -h, --help       Prints help information
@@ -41,12 +41,12 @@ For example:
     {
       "delim": ".",
       "name": "INBOX",
-      "attributes": ["\HasNoChildren"]
+      "attrs": ["\\HasNoChildren"]
     },
     {
       "delim": ".",
       "name": "Archives.2020",
-      "attributes": ["\HasNoChildren", "\Sent"]
+      "attrs": ["\\HasNoChildren", "\\Sent"]
     }
   ]
 }

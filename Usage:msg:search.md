@@ -3,21 +3,35 @@
 ## Usage
 
 ```
-himalaya search [OPTIONS] <QUERY>...
+himalaya sort [OPTIONS] --criteria <CRITERION:ORDER>... [-- <QUERY>...]
 
 FLAGS:
-    -h, --help       Prints help information
-    -V, --version    Prints version information
+    -h, --help       
+            Prints help information
+
+    -V, --version    
+            Prints version information
+
 
 OPTIONS:
-    -w, --max-width <INT>    
+    -c, --criteria <CRITERION:ORDER>...    
+            Defines the message sorting preferences [possible values: arrival, arrival:asc, arrival:desc, cc, cc:asc,
+            cc:desc, date, date:asc, date:desc, from, from:asc, from:desc, size, size:asc, size:desc, subject,
+            subject:asc, subject:desc, to, to:asc, to:desc]
+    -w, --max-width <INT>                  
             Defines a maximum width for the table
 
-    -p, --page <INT>         
+    -p, --page <INT>                       
             Page number [default: 0]
 
-    -s, --size <INT>         
+    -s, --size <INT>                       
             Page size
+
+
+ARGS:
+    <QUERY>...    
+            The IMAP query format follows the [RFC3501](https://tools.ietf.org/html/rfc3501#section-6.4.4). The query is
+            case-insensitive. [default: ALL]
 ```
 
 Himalaya uses the IMAP query system from the

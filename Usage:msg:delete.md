@@ -3,14 +3,14 @@
 ## Usage
 
 ```
-himalaya delete <UID>
+himalaya delete <SEQ>
 
 FLAGS:
     -h, --help       Prints help information
     -V, --version    Prints version information
 
 ARGS:
-    <UID>       Specifies the targetted message
+    <SEQ>    Specifies the targetted message
 ```
 
 For example:

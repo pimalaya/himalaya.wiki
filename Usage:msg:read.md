@@ -3,7 +3,7 @@
 ## Usage
 
 ```
-himalaya read [FLAGS] [OPTIONS] <UID>
+himalaya read [FLAGS] [OPTIONS] <SEQ>
 
 FLAGS:
     -h, --help       Prints help information
@@ -14,7 +14,7 @@ OPTIONS:
     -t, --mime-type <MIME>    MIME type to use [default: plain]  [possible values: plain, html]
 
 ARGS:
-    <UID>    Specifies the targetted message
+    <SEQ>    Specifies the targetted message
 ```
 
 For example:

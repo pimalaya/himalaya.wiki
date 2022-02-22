@@ -31,9 +31,6 @@ FLAGS:
 
 OPTIONS:
     -a, --attachment <PATH>...    Adds attachment to the message
-
-ARGS:
-    <SEQ>    Specifies the targetted message
 ```
 
 For example:

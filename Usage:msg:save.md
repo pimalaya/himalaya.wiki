@@ -10,7 +10,7 @@ FLAGS:
     -V, --version    Prints version information
 
 ARGS:
-    <message>...
+    <message>...    
 ```
 
 For example:
