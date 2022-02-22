@@ -14,6 +14,7 @@
   * Message
     * [List](./Usage:msg:list)
     * [Search](./Usage:msg:search)
+    * [Sort](./Usage:msg:sort)
     * [Read](./Usage:msg:read)
     * [Write](./Usage:msg:write)
     * [Reply](./Usage:msg:reply)
