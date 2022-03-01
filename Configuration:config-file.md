@@ -31,9 +31,6 @@ backend-config
 * `signature`: signature to add at the bottom of all messages [string]
 * `signature-delimiter`: override the default signature delimiter "-- \n" [string]
 * `default-page-size`: default page size used for listing (0 = no pagination = all results) [number]
-* `inbox-folder`: overrides the default "INBOX" folder name [string]
-* `sent-folder`: overrides the default "Sent" folder name [string]
-* `draft-folder`: overrides the default "Drafts" folder name [string]
 * `notify-cmd`: shell command used to notify user when receiving a new message [string]
 * `notify-query`: IMAP query used by `notify-cmd` to check new messages (default = `"NEW"`) [string]
 * `watch-cmds`: shell commands to execute when changes occur on the server [array]
@@ -57,11 +54,10 @@ Regards,
 * `signature-delimiter`: overrides the global `signature-delimiter` [string]
 * `signature`: overrides the global `signature` [string]
 * `default-page-size`: overrides the global `default-page-size` [number]
-* `inbox-folder`: overrides the global `inbox-folder` [string]
-* `send-folder`: overrides the global `send-folder` [string]
-* `draft-folder`: overrides the global `draft-folder` [string]
 * `notify-query`: overrides the global `notify-query` [string]
 * `watch-cmds`: overrides the global `watch-cmds` [array]
+* `mailboxes`: defines mailboxes aliases [map]<br>
+There is 3 main aliases you can define: `inbox`, `sent` and `draft`. You can also add custom aliases.
 * `default`: should take this account by default [boolean]
 * `email`: account's email address [string]
 * `smtp-host`: server hostname [string]
@@ -94,9 +90,41 @@ this backend config:
 * `imap-login`: account login [string]
 * `imap-passwd-cmd`: shell command used to retrieved the account password [string]
 
-### Maildir
+### Maildir (experimental)
 
 * `maildir-dir`: path to the root directory [path]
+
+*Note: with the Maildir backend, the `mailboxes` option can contain
+path to other Maildir folders. For example, if your inbox is located
+at `/my/maildir` and your sent folder at `/my/maildir/sent`, then you
+can set up this kind of alias:*
+
+```toml
+maildir-dir = "/my/maildir"
+[my-account.mailboxes]
+inbox = "/my/maildir"
+sent = "/my/maildir/sent"
+```
+
+### Notmuch (experimental)
+
+To activate this backend, you need to:
+
+- Compile himalaya from sources with the notmuch feature enabled: `cargo install --features notmuch himalaya`
+- Have the [`libnotmuch`](https://notmuchmail.org/#index7h2) available on your system
+
+* `notmuch-database-dir`: path to the database directory [path]
+
+*Note: since there is no concept of mailbox with Notmuch, the
+`mailboxes` option can be used to define custom queries. For example,
+you could define a virtual mailbox that list all messages with both
+tags `inbox` and `work`:*
+
+```toml
+notmuch-database-dir = "/my/notmuch"
+[my-account.mailboxes]
+work = "+inbox +work"
+```
 
 ## Example
 
@@ -120,6 +148,10 @@ imap-host = "imap.gmail.com"
 imap-port = 993
 imap-login = "p.durant@gmail.com"
 imap-passwd-cmd = "pass show gmail"
+
+[gmail.mailboxes]
+sent = "[Gmail]/Sent Mail"
+draft = "[Gmail]/Drafts"
 
 [outlook]
 default-page-size = 25
@@ -151,4 +183,8 @@ smtp-login = "paul.durant@posteo.com"
 smtp-passwd-cmd = "security find-internet-password -gs posteo -w"
 
 maildir-dir = "~/Maildir"
+
+[posteo-local.mailboxes]
+sent = "Sent" # will point to ~/Maildir/.Sent
+draft = "~/Maildir/custom/drafts"
 ```
