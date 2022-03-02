@@ -115,15 +115,15 @@ To activate this backend, you need to:
 
 * `notmuch-database-dir`: path to the database directory [path]
 
-*Note: since there is no concept of mailbox with Notmuch, the
-`mailboxes` option can be used to define custom queries. For example,
-you could define a virtual mailbox that list all messages with both
-tags `inbox` and `work`:*
+*Note: since there is no concept of mailbox in Notmuch, the
+`mailboxes` option can be used to define custom Notmuch queries. For
+example, you could define a virtual mailbox that list all messages
+with both tags `inbox` and `work`:*
 
 ```toml
 notmuch-database-dir = "/my/notmuch"
 [my-account.mailboxes]
-work = "+inbox +work"
+work = "tag:inbox and tag:work"
 ```
 
 ## Example
