@@ -26,19 +26,20 @@ backend-config
 
 ## Global config
 
-* `name`: full display name of the user [string]
-* `downloads-dir`: directory to use when downloading attachments [string]
-* `signature`: signature to add at the bottom of all messages [string]
-* `signature-delimiter`: override the default signature delimiter "-- \n" [string]
-* `default-page-size`: default page size used for listing (0 = no pagination = all results) [number]
-* `notify-cmd`: shell command used to notify user when receiving a new message [string]
-* `notify-query`: IMAP query used by `notify-cmd` to check new messages (default = `"NEW"`) [string]
-* `watch-cmds`: shell commands to execute when changes occur on the server [array]
+### `name` <string>
 
-*Note: the `notify-cmd` accepts two string parameters: the sender and
-the subject.*
+Represents the full display name of the user. It is used for building
+the sender address when composing messages.
 
-*Note: the `signature` supports [multiline](https://toml.io/en/):*
+### `downloads-dir` <string>
+
+Represents the directory to use when downloading attachments.
+
+### `signature` <string|path>
+
+Represents the signature to add at the bottom of all messages. It can
+be a string or a path to a signature file. The signature supports TOML
+[multiline](https://toml.io/en/):
 
 ```toml
 signature = """
@@ -46,6 +47,30 @@ Thank you,
 Regards,
 """
 ```
+
+### `signature-delimiter` <string>
+
+Overrides the default signature delimiter `"-- \n"`.
+
+### `default-page-size` <number>
+
+Represents the default page size used for listings.
+
+### `notify-cmd` <string>
+
+Represents the shell command used to notify user when receiving a new
+message. The command should be an executable (or a script) that
+accepts two string parameters: the sender and the subject.
+
+### `notify-query` <string>
+
+Represents the IMAP query used by `notify-cmd` to check new messages
+(default = `"NEW"`).
+
+### `watch-cmds` <array<string>>
+
+Represents the shell commands to execute when changes occur on the
+IMAP server.
 
 ## Account config
 
@@ -56,6 +81,8 @@ Regards,
 * `default-page-size`: overrides the global `default-page-size` [number]
 * `notify-query`: overrides the global `notify-query` [string]
 * `watch-cmds`: overrides the global `watch-cmds` [array]
+* `format`: defines the format type according to the [RFC2646](https://www.ietf.org/rfc/rfc2646.txt) \<map\><br>
+Possible values: `{ type = "auto" }`, `{ type = "flowed" }`, `{ type = "fixed", width = <number> }`.
 * `mailboxes`: defines mailboxes aliases [map]<br>
 There is 3 main aliases you can define: `inbox`, `sent` and `draft`. You can also add custom aliases.
 * `default`: should take this account by default [boolean]
