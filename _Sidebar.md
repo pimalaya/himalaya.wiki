@@ -9,6 +9,8 @@
   * [Config file](./Configuration:config-file)
   * [Completion](./Configuration:completion)
 * Usage
+  * Account
+    * [List](./Usage:account:list)
   * Mailbox
     * [List](./Usage:mbox:list)
   * Message
