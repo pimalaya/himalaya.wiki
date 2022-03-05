@@ -21,13 +21,13 @@ For example:
 himalaya list
 
 # With a specific page size
-himalaya list --page 20
+himalaya list --page-size 20
 
 # With a specific page
 himalaya list --page 3
 
 # All emails without pagination
-himalaya list --page 0
+himalaya list --page-size 0
 
 ```
 
