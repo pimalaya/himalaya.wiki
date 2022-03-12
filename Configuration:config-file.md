@@ -26,16 +26,16 @@ backend-config
 
 ## Global config
 
-### `name` <string>
+### `name` \<string\>
 
 Represents the full display name of the user. It is used for building
 the sender address when composing messages.
 
-### `downloads-dir` <string>
+### `downloads-dir` \<path\>
 
 Represents the directory to use when downloading attachments.
 
-### `signature` <string|path>
+### `signature` \<string|path\>
 
 Represents the signature to add at the bottom of all messages. It can
 be a string or a path to a signature file. The signature supports TOML
@@ -48,60 +48,175 @@ Regards,
 """
 ```
 
-### `signature-delimiter` <string>
+### `signature-delimiter` \<string\>
 
 Overrides the default signature delimiter `"-- \n"`.
 
-### `default-page-size` <number>
+### `default-page-size` \<number\>
 
 Represents the default page size used for listings.
 
-### `notify-cmd` <string>
+### `notify-cmd` \<string\>
 
 Represents the shell command used to notify user when receiving a new
 message. The command should be an executable (or a script) that
 accepts two string parameters: the sender and the subject.
 
-### `notify-query` <string>
+### `notify-query` \<string\>
 
 Represents the IMAP query used by `notify-cmd` to check new messages
 (default = `"NEW"`).
 
-### `watch-cmds` <array<string>>
+### `watch-cmds` \<array\<string\>\>
 
 Represents the shell commands to execute when changes occur on the
 IMAP server.
 
 ## Account config
 
-* `name`: overrides the global `name` [string]
-* `downloads-dir`: overrides the global `downloads-dir` [string]
-* `signature-delimiter`: overrides the global `signature-delimiter` [string]
-* `signature`: overrides the global `signature` [string]
-* `default-page-size`: overrides the global `default-page-size` [number]
-* `notify-query`: overrides the global `notify-query` [string]
-* `watch-cmds`: overrides the global `watch-cmds` [array]
-* `format`: defines the format type according to the [RFC2646](https://www.ietf.org/rfc/rfc2646.txt) \<map\><br>
-Possible values: `{ type = "auto" }`, `{ type = "flowed" }`, `{ type = "fixed", width = <number> }`.
-* `mailboxes`: defines mailboxes aliases [map]<br>
-There is 3 main aliases you can define: `inbox`, `sent` and `draft`. You can also add custom aliases.
-* `default`: should take this account by default [boolean]
-* `email`: account's email address [string]
-* `smtp-host`: server hostname [string]
-* `smtp-port`: server port [number]
-* `smtp-starttls`: use STARTTLS instead of TLS/SSL [boolean]
-* `smtp-insecure`: allow invalid certificates (for testing purpose) [boolean]
-* `smtp-login`: account login [string]
-* `smtp-passwd-cmd`: shell command used to retrieved the account password [string]
-* `pgp-encrypt-cmd`: shell command used to encrypt messages [string]<br>
-*Experimental*: the command should be a script that takes 2 parameters: the email of the recipient and the temporary path containing the message to encrypt. Example with [GPG](https://gnupg.org/): `gpg -o - -eqar`
-* `pgp-decrypt-cmd`: shell command used to decrypt messages [string]<br>
-*Experimental*: the command should be a script that takes 1 parameter: the temporary path containing the message to decrypt. Example with [GPG](https://gnupg.org/): `gpg -dq`.
+### `name` \<string\>
 
-*Warning: if you use `echo` to display your password with
-`imap-passwd-cmd` or `smtp-passwd-cmd`, do not forget to escape
-it. Special chars may be interpreted wrongly by the shell. See
+Overrides the global `name`.
+
+### `downloads-dir` \<path\>
+
+Overrides the global `downloads-dir`.
+
+### `signature` \<path|string\>
+
+Overrides the global `signature`.
+
+### `signature-delimiter` \<string\>
+
+Overrides the global `signature-delimiter`.
+
+### `default-page-size` \<number\>
+
+Overrides the global `default-page-size`.
+
+### `notify-query` \<string\>
+
+Overrides the global `notify-query`.
+
+### `watch-cmds` \<array\<string\>\>
+
+Overrides the global `watch-cmds`.
+
+### `format` \<struct\>
+
+Represents the format type as described in the
+[RFC2646](https://www.ietf.org/rfc/rfc2646.txt).
+
+#### `flowed`
+
+Does not restrict the content width.
+
+```toml
+[account-name]
+format = { type = "flowed" }
+
+# or
+
+[account-name.format]
+type = "flowed"
+```
+
+#### `fixed`
+
+Forces the content width with a fixed amount of pixels.
+
+```toml
+[account-name]
+format = { type = "fixed", width = <number> }
+
+# or
+
+[account-name.format]
+type = "fixed"
+width = <number>
+```
+
+#### `auto`
+
+Makes the content fit the terminal.
+
+```toml
+[account-name]
+format = { type = "auto" }
+
+# or
+
+[account-name.format]
+type = "auto"
+```
+
+### `read-headers` \<array\<string\>\>
+
+Represents the default headers displayed at the top of the message
+when using the `read` command.
+
+### `mailboxes` \<struct\>
+
+Represents the mailbox aliases.
+
+There is 3 main aliases you can define: `inbox`, `sent` and
+`draft`. You can also add custom aliases.
+
+### `default` \<boolean\>
+
+Represents the default value of the account. Setting it to `true` will
+make this account the default one if none given.
+
+### `email` \<string\>
+
+Represents the full email address of the user account.
+
+### `smtp-host` \<string\>
+
+Represents the SMTP server hostname.
+
+### `smtp-port` \<number\>
+
+Represents the SMTP server port.
+
+### `smtp-starttls` \<boolean\>
+
+Enables StartTLS.
+
+### `smtp-insecure` \<boolean\>
+
+Trusts any certificate.
+
+### `smtp-login` \<string\>
+
+Represents the SMTP login.
+
+### `smtp-passwd-cmd` \<string\>
+
+Represents the SMTP password shell command used to retrieved the
+account password.
+
+*Warning: if you use `echo` to display your password, do not forget to
+escape it. Special chars may be interpreted wrongly by the shell. See
 [#189](https://github.com/soywod/himalaya/issues/189).*
+
+### `pgp-encrypt-cmd` *(experimental)* <\string\>
+
+*Experimental*
+
+Represents the shell command used to encrypt a message.
+
+The command should be a script that takes 2 parameters: the email of
+the recipient and the temporary path containing the message to
+encrypt. Example with [GPG](https://gnupg.org/): `gpg -o - -eqar`
+
+### `pgp-decrypt-cmd` *(experimental)* \<string\>
+
+Represents the command used to decrypt a message.
+
+The command should be a script that takes 1 parameter: the temporary
+path containing the message to decrypt. Example with
+[GPG](https://gnupg.org/): `gpg -dq`.
 
 ## Backend config
 
@@ -117,7 +232,7 @@ this backend config:
 * `imap-login`: account login [string]
 * `imap-passwd-cmd`: shell command used to retrieved the account password [string]
 
-### Maildir (experimental)
+### Maildir *(experimental)*
 
 * `maildir-dir`: path to the root directory [path]
 
@@ -133,7 +248,7 @@ inbox = "/my/maildir"
 sent = "/my/maildir/sent"
 ```
 
-### Notmuch (experimental)
+### Notmuch *(experimental)*
 
 To activate this backend, you need to:
 
