@@ -159,7 +159,7 @@ when using the `read` command.
 
 Represents the mailbox aliases.
 
-There is 3 main aliases you can define: `inbox`, `sent` and
+There are 3 main aliases you can define: `inbox`, `sent` and
 `draft`. You can also add custom aliases.
 
 ### `default` \<boolean\>
