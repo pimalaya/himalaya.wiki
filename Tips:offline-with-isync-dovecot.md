@@ -1,3 +1,5 @@
+**NOTE**: since the introduction of the [maildir backend](https://github.com/soywod/himalaya/issues/43) (or alternatively `notmuch`), there is a much easier way to enable offline usage of `himalaya`. Check out their respective sections in the [configuration wiki page](https://github.com/soywod/himalaya/wiki/Configuration:config-file).
+
 For this configuration, I will use my personal information (do not forget to
 change them):
 
