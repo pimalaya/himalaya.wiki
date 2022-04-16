@@ -296,6 +296,7 @@ sent = "[Gmail]/Sent Mail"
 draft = "[Gmail]/Drafts"
 
 [outlook]
+email = "pdurant@outlook.com"
 default-page-size = 25
 signature = """
 Regards,
