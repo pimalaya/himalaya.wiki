@@ -13,11 +13,11 @@ The file should follow this format:
 ```
 global-config
 
-[account-name-1]:
+[account-name-1]
 account-config
 backend-config
 
-[account-name-2]:
+[account-name-2]
 account-config
 backend-config
 
