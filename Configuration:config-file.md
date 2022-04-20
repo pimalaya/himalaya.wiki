@@ -26,7 +26,7 @@ backend-config
 
 ## Global config
 
-`name`: Represents the full display name of the user. It is used for building the sender address when composing messages. [string]
+`name` (REQUIRED): Represents the full display name of the user. It is used for building the sender address when composing messages. [string]
 
 `downloads-dir`: Represents the directory to use when downloading attachments. [path]
 
@@ -113,19 +113,19 @@ There are 3 main aliases you can define: `inbox`, `sent` and
 
 `default`: Represents the default value of the account. Setting it to `true` will make this account the default one if none given. [boolean]
 
-`email`: Represents the full email address of the user account. [string]
+`email` (REQUIRED): Represents the full email address of the user account. [string]
 
-`smtp-host`: Represents the SMTP server hostname. [string]
+`smtp-host` (REQUIRED): Represents the SMTP server hostname. [string]
 
-`smtp-port`: Represents the SMTP server port. [number]
+`smtp-port` (REQUIRED): Represents the SMTP server port. [number]
 
 `smtp-starttls`: Enables StartTLS. [boolean]
 
 `smtp-insecure`: Trusts any certificate. [boolean]
 
-`smtp-login`: Represents the SMTP login. [string]
+`smtp-login` (REQUIRED): Represents the SMTP login. [string]
 
-`smtp-passwd-cmd`: Represents the SMTP password shell command used to retrieved the account password. [string]
+`smtp-passwd-cmd` (REQUIRED): Represents the SMTP password shell command used to retrieved the account password. [string]
 
 *Warning: if you use `echo` to display your password, do not forget to escape it. Special chars may be interpreted wrongly by the shell. See
 [#189](https://github.com/soywod/himalaya/issues/189).*
@@ -144,16 +144,16 @@ The backend attached to an account can be chosen by specifying one of this backe
 
 ### IMAP
 
-* `imap-host`: server hostname [string]
-* `imap-port`: server port [number]
+* `imap-host` (REQUIRED): server hostname [string]
+* `imap-port` (REQUIRED): server port [number]
 * `imap-starttls`: use STARTTLS instead of TLS/SSL [boolean]
 * `imap-insecure`: allow invalid certificates (for testing purpose) [boolean]
-* `imap-login`: account login [string]
-* `imap-passwd-cmd`: shell command used to retrieved the account password [string]
+* `imap-login` (REQUIRED): account login [string]
+* `imap-passwd-cmd` (REQUIRED): shell command used to retrieved the account password [string]
 
 ### Maildir *(experimental)*
 
-* `maildir-dir`: path to the root directory [path]
+* `maildir-dir` (REQUIRED): path to the root directory [path]
 
 *Note: with the Maildir backend, the `mailboxes` option can contain path to other Maildir folders. For example, if your inbox is located at `/my/maildir` and your sent folder at `/my/maildir/sent`, then you can set up this kind of alias:*
 
@@ -171,7 +171,7 @@ To activate this backend, you need to:
 - Compile himalaya from sources with the notmuch feature enabled: `cargo install --features notmuch himalaya`
 - Have the [`libnotmuch`](https://notmuchmail.org/#index7h2) available on your system
 
-* `notmuch-database-dir`: path to the database directory [path]
+* `notmuch-database-dir` (REQUIRED): path to the database directory [path]
 
 *Note: since there is no concept of mailbox in Notmuch, the `mailboxes` option can be used to define custom Notmuch queries. For example, you could define a virtual mailbox that list all messages with both tags `inbox` and `work`:*
 
