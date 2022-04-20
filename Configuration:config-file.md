@@ -26,20 +26,11 @@ backend-config
 
 ## Global config
 
-### `name` \<string\>
+`name`: Represents the full display name of the user. It is used for building the sender address when composing messages. [string]
 
-Represents the full display name of the user. It is used for building
-the sender address when composing messages.
+`downloads-dir`: Represents the directory to use when downloading attachments. [path]
 
-### `downloads-dir` \<path\>
-
-Represents the directory to use when downloading attachments.
-
-### `signature` \<string|path\>
-
-Represents the signature to add at the bottom of all messages. It can
-be a string or a path to a signature file. The signature supports TOML
-[multiline](https://toml.io/en/):
+`signature`: Represents the signature to add at the bottom of all messages. It can be a string or a path to a signature file. The signature supports TOML [multiline](https://toml.io/en/). [string|path]
 
 ```toml
 signature = """
@@ -48,68 +39,35 @@ Regards,
 """
 ```
 
-### `signature-delimiter` \<string\>
+`signature-delimiter`: Overrides the default signature delimiter `"-- \n"`. [string]
 
-Overrides the default signature delimiter `"-- \n"`.
+`default-page-size`: Represents the default page size used for listings. [number]
 
-### `default-page-size` \<number\>
+`notify-cmd`: Represents the shell command used to notify user when receiving a new message. The command should be an executable (or a script) that accepts two string parameters: the sender and the subject. [string]
 
-Represents the default page size used for listings.
+`notify-query`: Represents the IMAP query used by `notify-cmd` to check new messages (default = `"NEW"`). [string]
 
-### `notify-cmd` \<string\>
-
-Represents the shell command used to notify user when receiving a new
-message. The command should be an executable (or a script) that
-accepts two string parameters: the sender and the subject.
-
-### `notify-query` \<string\>
-
-Represents the IMAP query used by `notify-cmd` to check new messages
-(default = `"NEW"`).
-
-### `watch-cmds` \<array\<string\>\>
-
-Represents the shell commands to execute when changes occur on the
-IMAP server.
+`watch-cmds`: Represents the shell commands to execute when changes occur on the IMAP server. [array(string)]
 
 ## Account config
 
-### `name` \<string\>
+`name`: Overrides the global `name`. [string]
 
-Overrides the global `name`.
+`downloads-dir`: Overrides the global `downloads-dir`. [path]
 
-### `downloads-dir` \<path\>
+`signature`: Overrides the global `signature`. [path|string]
 
-Overrides the global `downloads-dir`.
+`signature-delimiter`: Overrides the global `signature-delimiter`. [string]
 
-### `signature` \<path|string\>
+`default-page-size`: Overrides the global `default-page-size`. [number]
 
-Overrides the global `signature`.
+`notify-query`: Overrides the global `notify-query`. [string]
 
-### `signature-delimiter` \<string\>
+`watch-cmds`: Overrides the global `watch-cmds`. [array(string)]
 
-Overrides the global `signature-delimiter`.
+`format`: Represents the format type as described in the [RFC2646](https://www.ietf.org/rfc/rfc2646.txt). [struct]
 
-### `default-page-size` \<number\>
-
-Overrides the global `default-page-size`.
-
-### `notify-query` \<string\>
-
-Overrides the global `notify-query`.
-
-### `watch-cmds` \<array\<string\>\>
-
-Overrides the global `watch-cmds`.
-
-### `format` \<struct\>
-
-Represents the format type as described in the
-[RFC2646](https://www.ietf.org/rfc/rfc2646.txt).
-
-#### `flowed`
-
-Does not restrict the content width.
+* `flowed`: Does not restrict the content width.
 
 ```toml
 [account-name]
@@ -121,9 +79,7 @@ format = { type = "flowed" }
 type = "flowed"
 ```
 
-#### `fixed`
-
-Forces the content width with a fixed amount of pixels.
+* `fixed`: Forces the content width with a fixed amount of pixels.
 
 ```toml
 [account-name]
@@ -136,9 +92,7 @@ type = "fixed"
 width = <number>
 ```
 
-#### `auto`
-
-Makes the content fit the terminal.
+* `auto`: Makes the content fit the terminal.
 
 ```toml
 [account-name]
@@ -150,78 +104,43 @@ format = { type = "auto" }
 type = "auto"
 ```
 
-### `read-headers` \<array\<string\>\>
+`read-headers`: Represents the default headers displayed at the top of the message when using the `read` command. [array(string)]
 
-Represents the default headers displayed at the top of the message
-when using the `read` command.
-
-### `mailboxes` \<struct\>
-
-Represents the mailbox aliases.
+`mailboxes`: Represents the mailbox aliases. [struct]
 
 There are 3 main aliases you can define: `inbox`, `sent` and
 `draft`. You can also add custom aliases.
 
-### `default` \<boolean\>
+`default`: Represents the default value of the account. Setting it to `true` will make this account the default one if none given. [boolean]
 
-Represents the default value of the account. Setting it to `true` will
-make this account the default one if none given.
+`email`: Represents the full email address of the user account. [string]
 
-### `email` \<string\>
+`smtp-host`: Represents the SMTP server hostname. [string]
 
-Represents the full email address of the user account.
+`smtp-port`: Represents the SMTP server port. [number]
 
-### `smtp-host` \<string\>
+`smtp-starttls`: Enables StartTLS. [boolean]
 
-Represents the SMTP server hostname.
+`smtp-insecure`: Trusts any certificate. [boolean]
 
-### `smtp-port` \<number\>
+`smtp-login`: Represents the SMTP login. [string]
 
-Represents the SMTP server port.
+`smtp-passwd-cmd`: Represents the SMTP password shell command used to retrieved the account password. [string]
 
-### `smtp-starttls` \<boolean\>
-
-Enables StartTLS.
-
-### `smtp-insecure` \<boolean\>
-
-Trusts any certificate.
-
-### `smtp-login` \<string\>
-
-Represents the SMTP login.
-
-### `smtp-passwd-cmd` \<string\>
-
-Represents the SMTP password shell command used to retrieved the
-account password.
-
-*Warning: if you use `echo` to display your password, do not forget to
-escape it. Special chars may be interpreted wrongly by the shell. See
+*Warning: if you use `echo` to display your password, do not forget to escape it. Special chars may be interpreted wrongly by the shell. See
 [#189](https://github.com/soywod/himalaya/issues/189).*
 
-### `pgp-encrypt-cmd` *(experimental)* <\string\>
+`pgp-encrypt-cmd` *(experimental)*: Represents the shell command used to encrypt a message. [string]
 
-*Experimental*
+The command should be a script that takes 2 parameters: the email of the recipient and the temporary path containing the message to encrypt. Example with [GPG](https://gnupg.org/): `gpg -o - -eqar`
 
-Represents the shell command used to encrypt a message.
+`pgp-decrypt-cmd` *(experimental)*: Represents the command used to decrypt a message. [string]
 
-The command should be a script that takes 2 parameters: the email of
-the recipient and the temporary path containing the message to
-encrypt. Example with [GPG](https://gnupg.org/): `gpg -o - -eqar`
-
-### `pgp-decrypt-cmd` *(experimental)* \<string\>
-
-Represents the command used to decrypt a message.
-
-The command should be a script that takes 1 parameter: the temporary
-path containing the message to decrypt. Example with
-[GPG](https://gnupg.org/): `gpg -dq`.
+The command should be a script that takes 1 parameter: the temporary path containing the message to decrypt. Example with [GPG](https://gnupg.org/): `gpg -dq`.
 
 ## Backend config
 
-The backend attached to an account can be chosen by specifying one of
-this backend config:
+The backend attached to an account can be chosen by specifying one of this backend config:
 
 ### IMAP
 
@@ -236,10 +155,7 @@ this backend config:
 
 * `maildir-dir`: path to the root directory [path]
 
-*Note: with the Maildir backend, the `mailboxes` option can contain
-path to other Maildir folders. For example, if your inbox is located
-at `/my/maildir` and your sent folder at `/my/maildir/sent`, then you
-can set up this kind of alias:*
+*Note: with the Maildir backend, the `mailboxes` option can contain path to other Maildir folders. For example, if your inbox is located at `/my/maildir` and your sent folder at `/my/maildir/sent`, then you can set up this kind of alias:*
 
 ```toml
 maildir-dir = "/my/maildir"
@@ -257,10 +173,7 @@ To activate this backend, you need to:
 
 * `notmuch-database-dir`: path to the database directory [path]
 
-*Note: since there is no concept of mailbox in Notmuch, the
-`mailboxes` option can be used to define custom Notmuch queries. For
-example, you could define a virtual mailbox that list all messages
-with both tags `inbox` and `work`:*
+*Note: since there is no concept of mailbox in Notmuch, the `mailboxes` option can be used to define custom Notmuch queries. For example, you could define a virtual mailbox that list all messages with both tags `inbox` and `work`:*
 
 ```toml
 notmuch-database-dir = "/my/notmuch"
