@@ -25,5 +25,5 @@ ARGS:
 For example:
 
 ```sh
-himalaya flag add 42 Seen Recent
+himalaya flag add 42 seen recent
 ```
