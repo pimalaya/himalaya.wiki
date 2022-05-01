@@ -137,3 +137,48 @@ Now you can add the counter to your status line:
 ```vim
 set statusline+=%{HimalayaCounter()}
 ```
+
+### LunarVim status line
+
+Requires this file watch [lib](https://github.com/rktjmp/fwatch.nvim)
+Add these to your `~/.config/lvim/config.lua`
+```lua
+lvim.plugins = {
+  ...
+  {
+    'rktjmp/fwatch.nvim',
+  },
+  ...
+}
+
+-- himalaya
+local email_num = 0
+local function himalayacounter()
+    local handle = io.popen("tail -n 1 /tmp/himalaya-counter")
+    if handle then
+      local result = handle:read("*a")
+      return result
+    end
+end
+local function himalaya_status()
+  local res = ""
+  email_num = himalayacounter()
+  res = string.format('📫 %d', email_num)
+  return res
+end
+
+local components = require("lvim.core.lualine.components")
+lvim.builtin.lualine.sections.lualine_c = {
+  himalaya_status
+}
+
+local fwatch = require('fwatch')
+fwatch.watch("/tmp/himalaya-counter", {
+  on_event = function()
+    email_num = himalayacounter()
+  end
+}
+```
+The effect would look like this:
+![image](https://user-images.githubusercontent.com/19216598/166136414-5643a19f-d32f-4f52-b145-fac9afaf93da.png)
+
