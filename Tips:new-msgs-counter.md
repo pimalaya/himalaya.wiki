@@ -140,7 +140,8 @@ set statusline+=%{HimalayaCounter()}
 
 ### LunarVim status line
 
-Requires this file watch [lib](https://github.com/rktjmp/fwatch.nvim)
+Requires this [file watch lib](https://github.com/rktjmp/fwatch.nvim)
+
 Add these to your `~/.config/lvim/config.lua`
 ```lua
 lvim.plugins = {
