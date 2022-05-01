@@ -183,3 +183,11 @@ fwatch.watch("/tmp/himalaya-counter", {
 The effect would look like this:
 ![image](https://user-images.githubusercontent.com/19216598/166136414-5643a19f-d32f-4f52-b145-fac9afaf93da.png)
 
+I use *`UNSEEN`*, if you use *`NEW`* in `watch_cmds` you need change:
+```lua
+email_num = himalayacounter()
+```
+to
+```lua
+email_num = email_num + himalayacounter()
+```
