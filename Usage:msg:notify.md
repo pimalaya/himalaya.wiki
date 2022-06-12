@@ -16,6 +16,7 @@ You can integrate this command in any kind of service. For example, with
 
 [Unit]
 Description=Himalaya new messages notifier
+After=network.target
 
 [Service]
 ExecStart=himalaya notify
@@ -23,7 +24,7 @@ Restart=always
 RestartSec=10
 
 [Install]
-WantedBy=multi-user.target
+WantedBy=default.target
 ```
 
 ```sh
