@@ -10,6 +10,7 @@ You can integrate this command in any kind of service. For example, with
 
 [Unit]
 Description=Himalaya watcher
+After=network.target
 
 [Service]
 ExecStart=himalaya watch
@@ -17,7 +18,7 @@ Restart=always
 RestartSec=10
 
 [Install]
-WantedBy=multi-user.target
+WantedBy=default.target
 ```
 
 ```sh
