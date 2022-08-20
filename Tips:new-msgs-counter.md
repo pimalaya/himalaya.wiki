@@ -40,6 +40,7 @@ The last step is to run `himalaya watch` as a service. Here an example with
 
 [Unit]
 Description=Himalaya account watcher
+After=network.target
 
 [Service]
 ExecStart=/path/to/himalaya watch
@@ -48,7 +49,7 @@ Restart=always
 RestartSec=10
 
 [Install]
-WantedBy=multi-user.target
+WantedBy=default.target
 ```
 
 ```sh
