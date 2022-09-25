@@ -8,13 +8,14 @@ You can also use the git repository for a more up to date (but less
 stable) version:
 
 ```sh
-cargo install --branch development --git https://github.com/soywod/himalaya himalaya
+cargo install --branch develop --git https://github.com/soywod/himalaya himalaya
 ```
 
-Himalaya comes with 2 default features:
+Himalaya comes with 3 default features:
 
 - `imap-backend` which activates the IMAP backend
 - `maildir-backend` which activates the Maildir backend
+- `internal-sender` which activates the internal SMTP sender
 
 There is also optional features:
 

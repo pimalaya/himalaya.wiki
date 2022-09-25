@@ -22,7 +22,7 @@ cargo build --release
 
 *Binaries are available in the `target/release` folder.*
 
-# Troubleshooting
+## Troubleshooting
 
 ### error: could not compile `autocfg`
 
