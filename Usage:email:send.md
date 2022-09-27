@@ -1,24 +1,25 @@
-Sends a raw message to the specified mailbox.
+Sends a raw email using the sender defined in the [config
+file](./Configuration:config-file).
 
 ## Usage
 
 ```
-himalaya send [-- <message>...]
+himalaya send [-- <raw>...]
 
 FLAGS:
     -h, --help       Prints help information
     -V, --version    Prints version information
 
 ARGS:
-    <message>...    
+    <raw>...
 ```
 
-For example:
+### Examples
 
 ```sh
-himalaya send -- From: test@mail.com\r\n\r\nHello
+$ himalaya send -- To: test@mail.com\r\n\r\nHello
 
 # Using stdin
-himalaya send < my-template.mail
-cat my-template.mail | himalaya send
+$ himalaya send < my-template.mail
+$ cat my-template.mail | himalaya send
 ```

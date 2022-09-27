@@ -22,22 +22,22 @@ ARGS:
             Specifies a range of emails. The range follows the RFC3501 format.
 ```
 
-## Examples
+### Examples
 
 ```sh
-himalaya delete 42
+$ himalaya delete 42
 
 # Deletes from a specific folder
-himalaya --folder Sent delete 42
+$ himalaya --folder Sent delete 42
 
 # Delete a sequence of emails (IMAP backend only)
-himalaya delete 42,45,49
+$ himalaya delete 42,45,49
 
 # Delete a range of message (IMAP backend only)
-himalaya delete 42:49
+$ himalaya delete 42:49
 
 # Delete all messages (IMAP backend only)
-himalaya delete 1:\*
+$ himalaya delete 1:\*
 ```
 
 *See the [RFC](https://tools.ietf.org/html/rfc3501#section-9) for more

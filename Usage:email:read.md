@@ -1,4 +1,4 @@
-Reads the content of the target email.
+Reads the text content of the target email.
 
 ## Usage
 
@@ -21,39 +21,14 @@ ARGS:
 ### Examples
 
 ```sh
-himalaya read 42
+$ himalaya read 42
 
-# Forcing text/html
-himalaya read --mime-type html 42
+# Reads only text/html parts
+$ himalaya read --mime-type html 42
 
-# Raw message
-himalaya read --raw 42
-```
+# Prepends the content with specific headers
+$ himalaya read -h Subject -h From 42
 
-### JSON
-
-```sh
-himalaya --output json read 42
-```
-
-The output follows this structure:
-
-```rust
-struct Response {
-    response: Content
-}
-
-struct Content {
-    content: String
-}
-```
-
-For example:
-
-```json
-{
-  "response": {
-    "content": "Body of the email in text/plain"
-  }
-}
+# Reads the raw email
+$ himalaya read --raw 42
 ```

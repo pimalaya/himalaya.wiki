@@ -1,9 +1,9 @@
-Starts a session in idle mode (blocking). When a change occurs on the server,
-it runs all the commands defined in
-[`watch-cmds`](./Configuration:config-file).
+Starts a session in idle mode (blocking). When a new email arrives, it
+executes all the `watch-cmds` defined in the [config
+file](./Configuration:config-file).
 
-You can integrate this command in any kind of service. For example, with
-[`systemd`](https://en.wikipedia.org/wiki/Systemd):
+You can integrate this command in any kind of service. For example,
+with [`systemd`](https://en.wikipedia.org/wiki/Systemd):
 
 ```ini
 # ~/.config/systemd/user/himalaya.service
@@ -26,6 +26,8 @@ systemctl --user enable himalaya.service
 systemctl --user start  himalaya.service
 ```
 
+*Note: this command only works with the IMAP backend.*
+
 ## Usage
 
 ```
@@ -39,17 +41,17 @@ OPTIONS:
     -k, --keepalive <SECS>    Specifies the keepalive duration [default: 500]
 ```
 
-*A small keepalive implies more refresh requests to the server but less
-downtime due to a potential network failure. With a keepalive of 500, Himalaya
-will refresh its connection every 5 mins. But it also means that if you loose
-your network connection, you will have to wait 5 mins (or less) to get back
-your notifier working.*
-
-For example:
+### Examples
 
 ```sh
-himalaya watch
+$ himalaya notify
 
 # With a shorter keepalive duration
-himalaya watch
+$ himalaya notify -k 60
 ```
+
+*Note: A small keepalive implies more refresh requests to the server
+but less downtime due to a potential network failure. With a keepalive
+of 500, Himalaya will refresh its connection every 5 mins. But it also
+means that if you loose your network connection, you will have to wait
+5 mins (or less) to get back your notifier working.*

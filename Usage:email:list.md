@@ -15,27 +15,29 @@ OPTIONS:
     -s, --size <INT>         Page size
 ```
 
-## Examples
+### Examples
 
 ```sh
-himalaya list
+$ himalaya list
 
 # With a specific page size
-himalaya list --size 20
+$ himalaya list --size 20
 
 # With a specific page
-himalaya list --page 3
+$ himalaya list --page 3
 
 # All emails without pagination
-himalaya list --size 0
+$ himalaya list --size 0
 
 ```
 
 ### JSON
 
 ```sh
-himalaya --output json list
+$ himalaya --output json list
+```
 
+```json
 [
   {
     "id": "1234",

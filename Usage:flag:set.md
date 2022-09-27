@@ -1,29 +1,28 @@
-Replaces message flags.
+Replaces email(s) flags.
 
 ## Usage
 
 ```
-himalaya flag set <SEQ> <FLAGS…>...
+himalaya flag set <IDS> <FLAGS…>...
 
 FLAGS:
-    -h, --help       
+    -h, --help
             Prints help information
 
-    -V, --version    
+    -V, --version
             Prints version information
 
 
 ARGS:
-    <SEQ>          
-            Specifies a range of targetted messages. The range follows the
-            [RFC3501](https://datatracker.ietf.org/doc/html/rfc3501#section-9) format: `1:5` matches messages with
-            sequence number between 1 and 5, `1,5` matches messages with sequence number 1 or 5, * matches all messages.
-    <FLAGS…>...    
-            IMAP flags. Flags are case-insensitive, and they do not need to be prefixed with `\`.
+    <IDS>
+            Specifies a range of emails. The range follows the RFC3501 format.
+
+    <FLAGS…>...
+            Flags are case-insensitive, and they do not need to be prefixed with `\`.
 ```
 
-For example:
+### Examples
 
 ```sh
-himalaya flag set 42 seen recent
+$ himalaya flag set 42 seen recent
 ```

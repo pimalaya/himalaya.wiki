@@ -46,13 +46,13 @@ OPTIONS:
     -k, --keepalive <SECS>    Specifies the keepalive duration [default: 500]
 ```
 
-## Examples
+### Examples
 
 ```sh
-himalaya notify
+$ himalaya notify
 
 # With a shorter keepalive duration
-himalaya notify -k 60
+$ himalaya notify -k 60
 ```
 
 *Note: A small keepalive implies more refresh requests to the server

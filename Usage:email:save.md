@@ -1,23 +1,23 @@
-Saves a raw message to the specified mailbox.
+Saves a raw email to the target folder.
 
 ## Usage
 
 ```
-himalaya save [-- <message>...]
+himalaya save [-- <raw>...]
 
 FLAGS:
     -h, --help       Prints help information
     -V, --version    Prints version information
 
 ARGS:
-    <message>...    
+    <raw>...
 ```
 
-For example:
+### Examples
 
 ```sh
-himalaya save -- From: test@mail.com\r\n\r\nHello
+$ himalaya save -- From: test@mail.com\r\n\r\nHello
 
-# Save to the specified mailbox
-himalaya --mailbox Sent save -- From: test@mail.com\r\n\r\nHello
+# Saves to the custom folder
+$ himalaya --folder Sent save -- From: test@mail.com\r\n\r\nHello
 ```

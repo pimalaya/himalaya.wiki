@@ -1,12 +1,9 @@
-![image](https://user-images.githubusercontent.com/10437171/104848169-0e432000-58e4-11eb-8410-05f0404c0d99.png)
+Lists folders.
 
 ## Usage
 
 ```
-Lists folders
-
-USAGE:
-    himalaya folders [OPTIONS]
+himalaya folders [OPTIONS]
 
 FLAGS:
     -h, --help       Prints help information
@@ -19,23 +16,8 @@ OPTIONS:
 ### JSON
 
 ```sh
-himalaya --output json folders
+$ himalaya --output json folders
 ```
-
-#### Structure
-
-```rust
-pub struct Folder {
-    /// Represents the folder hierarchie delimiter.
-    pub delim: String,
-    /// Represents the folder name.
-    pub name: String,
-    /// Represents the folder description.
-    pub desc: String,
-}
-```
-
-#### Example
 
 ```json
 [

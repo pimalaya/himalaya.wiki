@@ -1,43 +1,45 @@
-![image](https://user-images.githubusercontent.com/10437171/115145315-2ea08900-a051-11eb-9812-508f740ecac3.png)
-
-Himalaya allows you to compose emails by opening your default editor (the one
-specified in the `$EDITOR` environment variable). The email is in a raw format,
-it means that you have headers at the top and the body at the bottom. The
-headers and the body **NEED** to be separated by a new line, otherwise you will
-get an error like `Unexpected newline in header key`. See the
+Replies to an email by opening the default editor (the one specified
+in the `$EDITOR` environment variable). The email is in a raw format,
+which means headers are at the top and body at the bottom. The headers
+and the body **NEED** to be separated by a new line, otherwise errors
+like `Unexpected newline in header key` will occur. See the
 [RFC822](https://tools.ietf.org/html/rfc822) for more information.
 
-Once you exit your editor, you will be prompt the action to do with this draft:
+Once the editor exited, the following actions will be prompted:
 
 ```
-(s)end, (d)raft, (e)dit or (q)uit?
+(s)end, (e)dit, (l)ocal/(r)emote draft or (d)iscard?
 ```
 
 - `s` sends the draft
-- `d` saves the draft to the `Drafts` folder on the server
 - `e` reopens your editor
-- `q` exits the program without saving your draft
+- `l` saves the draft locally
+- `r` saves the draft remotely (in the draft folder)
+- `d` discards the draft
 
 ## Usage
 
 ```
-himalaya reply [FLAGS] [OPTIONS] <SEQ>
+himalaya reply [FLAGS] [OPTIONS] <ID>
 
 FLAGS:
-    -e, --encrypt    Encrypts the message
+    -e, --encrypt    Encrypts the email
     -h, --help       Prints help information
     -A, --all        Includes all recipients
     -V, --version    Prints version information
 
 OPTIONS:
-    -a, --attachment <PATH>...    Adds attachment to the message
+    -a, --attachment <PATH>...    Adds attachment to the email
+
+ARGS:
+    <ID>    Specifies the target email
 ```
 
-For example:
+### Examples
 
 ```sh
-himalaya reply 42
+$ himalaya reply 42
 
 # Reply to all recipients
-himalaya reply --all 42
+$ himalaya reply --all 42
 ```

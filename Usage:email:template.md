@@ -1,6 +1,4 @@
-![image](https://user-images.githubusercontent.com/10437171/115160477-aa71f400-a098-11eb-8406-ee087fd6cad4.png)
-
-Generates a message template.
+Generates an email template.
 
 ## Usage
 
@@ -12,50 +10,23 @@ FLAGS:
     -V, --version    Prints version information
 
 SUBCOMMANDS:
-    forward    Generates a forward message template
+    forward    Generates a template for forwarding an email
     help       Prints this message or the help of the given subcommand(s)
-    new        Generates a new message template
-    reply      Generates a reply message template
-    save       Saves a message based on the given template
-    send       Sends a message based on the given template
+    new        Generates a template for a new email
+    reply      Generates a template for replying to an email
+    save       Saves an email based on the given template
+    send       Sends an email based on the given template
 ```
 
-For example:
+### Examples
 
 ```sh
-himalaya template new
+# Generates a new template
+$ himalaya template new
 
 # Generate a reply-to-all template
-himalaya template reply --all
+himalaya template reply --all 42
 
 # Generate a forward template
-himalaya template forward
-```
-
-### JSON
-
-```sh
-himalaya --output json read 42
-```
-
-The output follows this structure:
-
-```rust
-struct Response {
-    response: Template
-}
-
-struct Template {
-    template: String
-}
-```
-
-For example:
-
-```json
-{
-  "response": {
-    "template": "From: test@mail.com\r\n\r\n\nRegards,"
-  }
-}
+himalaya template forward 42
 ```

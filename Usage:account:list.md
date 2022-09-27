@@ -18,7 +18,9 @@ OPTIONS:
 
 ```sh
 $ himalaya --output json accounts
+```
 
+```json
 [
   {
     "name": "gmail",
