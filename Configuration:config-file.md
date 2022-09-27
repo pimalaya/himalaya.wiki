@@ -36,6 +36,8 @@ signature supports TOML
 [multiline](https://toml.io/en/). [string|path]
 
 ```toml
+signature = "~/.signature"
+
 signature = """
 Thank you,
 Regards,
@@ -135,23 +137,24 @@ The account config inherits from the global config, plus:
 
 ### backend = "imap"
 
-`imap-host` (required): server hostname [string]
+`imap-host` (required): Represents the server hostname. [string]
 
-`imap-port` (required): server port [number]
+`imap-port` (required): Represents the server port. [number]
 
-`imap-starttls`: use STARTTLS instead of TLS/SSL [boolean]
+`imap-starttls`: Uses STARTTLS instead of TLS/SSL. [boolean]
 
-`imap-insecure`: allow invalid certificates (for testing purpose)
-[boolean]
+`imap-insecure`: Allows invalid certificates, mostly for testing
+purpose. [boolean]
 
-`imap-login` (required): account login [string]
+`imap-login` (required): Represents the account login. [string]
 
-`imap-passwd-cmd` (required): shell command used to retrieved the
-account password [string]
+`imap-passwd-cmd` (required): Represents the shell command used to
+retrieved the account password. [string]
 
 ### backend = "maildir"
 
-* `maildir-root-dir` (required): path to the root directory. [path]
+`maildir-root-dir` (required): Represents the path to the root
+directory. [path]
 
 *Note: with the Maildir backend, the `folder-aliases` option can
 contain path to other Maildir folders. For example, if your inbox is
@@ -170,12 +173,12 @@ sent = "/my/maildir/sent"
 To activate this backend, you need to:
 
 - Compile himalaya from sources with the notmuch feature enabled:
-  `cargo install --features notmuch himalaya`
+  `cargo install --features notmuch himalaya`.
 - Have the [`libnotmuch`](https://notmuchmail.org/#index7h2) available
-  on your system
+  on your system.
 
-* `notmuch-db-path` (required): path to the notmuch database file
-  [path]
+`notmuch-db-path` (required): Represents the path to the notmuch
+  database file. [path]
 
 *Note: since there is no concept of mailbox in Notmuch, the
 `folder-aliases` option can be used to define custom Notmuch
@@ -217,63 +220,64 @@ emails. [string]
 ## Full example
 
 ```toml
-name = "Paul DURANT"
+display-name = "Paul DURANT"
 downloads-dir = "~/Downloads"
 signature = "Cordialement,\nPaul DURANT"
-default-page-size = 50
-watch-cmds = ["mbsync -a"]
+email-listing-page-size = 50
 
 [gmail]
 default = true
 email = "p.durant@gmail.com"
 
-smtp-host = "smtp.gmail.com"
-smtp-port = 465
-smtp-login = "p.durant@gmail.com"
-smtp-passwd-cmd = "pass show gmail"
-
+backend = "imap"
 imap-host = "imap.gmail.com"
 imap-port = 993
 imap-login = "p.durant@gmail.com"
 imap-passwd-cmd = "pass show gmail"
 
-[gmail.mailboxes]
+sender = "internal"
+smtp-host = "smtp.gmail.com"
+smtp-port = 465
+smtp-login = "p.durant@gmail.com"
+smtp-passwd-cmd = "pass show gmail"
+
+[gmail.folder-aliases]
 sent = "[Gmail]/Sent Mail"
 draft = "[Gmail]/Drafts"
 
 [outlook]
 email = "pdurant@outlook.com"
-default-page-size = 25
+email-listing-page-size = 25
 signature = """
 Regards,
 Paul DURANT
 Sent from Outlook
 """
 
-smtp-host = "smtp.office365.com"
-smtp-port = 587
-smtp-starttls = true
-smtp-login = "pdurant@outlook.com"
-smtp-passwd-cmd = "security find-internet-password -gs outlook -w"
+sender = "external"
+send-cmd = "/usr/bin/msmtp"
 
+backend = "imap"
 imap-host = "outlook.office365.com"
 imap-port = 993
 imap-login = "pdurant@outlook.com"
 imap-passwd-cmd = "security find-internet-password -gs outlook -w"
 
 [posteo-local]
-name = "Paul D."
-downloads-dir = "~/Downloads/posteo"
 email = "paul.durant@localhost"
+display-name = "Paul D."
+downloads-dir = "~/Downloads/posteo"
 
+backend = "maildir"
+maildir-root-dir = "~/Maildir"
+
+sender = "internal"
 smtp-host = "posteo.de"
 smtp-port = 465
 smtp-login = "paul.durant@posteo.com"
 smtp-passwd-cmd = "security find-internet-password -gs posteo -w"
 
-maildir-dir = "~/Maildir"
-
 [posteo-local.mailboxes]
-sent = "Sent" # will point to ~/Maildir/.Sent
+sent = "Sent" # points to ~/Maildir/.Sent
 draft = "~/Maildir/custom/drafts"
 ```

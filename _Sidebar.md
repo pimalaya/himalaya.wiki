@@ -11,25 +11,25 @@
 * Usage
   * Account
     * [List](./Usage:account:list)
-  * Mailbox
-    * [List](./Usage:mbox:list)
-  * Message
-    * [List](./Usage:msg:list)
-    * [Search](./Usage:msg:search)
-    * [Sort](./Usage:msg:sort)
-    * [Read](./Usage:msg:read)
-    * [Write](./Usage:msg:write)
-    * [Reply](./Usage:msg:reply)
-    * [Forward](./Usage:msg:forward)
-    * [Copy](./Usage:msg:copy)
-    * [Move](./Usage:msg:move)
-    * [Delete](./Usage:msg:delete)
-    * [Download attachments](./Usage:msg:attachments)
-    * [Generate template](./Usage:msg:template)
-    * [Save](./Usage:msg:save)
-    * [Send](./Usage:msg:send)
-    * [Notify](./Usage:msg:notify)
-    * [Watch](./Usage:msg:watch)
+  * Folder
+    * [List](./Usage:folder:list)
+  * Email
+    * [List](./Usage:email:list)
+    * [Search](./Usage:email:search)
+    * [Sort](./Usage:email:sort)
+    * [Read](./Usage:email:read)
+    * [Write](./Usage:email:write)
+    * [Reply](./Usage:email:reply)
+    * [Forward](./Usage:email:forward)
+    * [Copy](./Usage:email:copy)
+    * [Move](./Usage:email:move)
+    * [Delete](./Usage:email:delete)
+    * [Download attachments](./Usage:email:attachments)
+    * [Generate template](./Usage:email:template)
+    * [Save](./Usage:email:save)
+    * [Send](./Usage:email:send)
+    * [Notify](./Usage:email:notify)
+    * [Watch](./Usage:email:watch)
   * Flag
     * [Add](./Usage:flag:add)
     * [Set](./Usage:flag:set)
@@ -37,6 +37,7 @@
 * User interfaces
   * [Vim plugin](https://github.com/soywod/himalaya/tree/master/vim)
   * [Emacs plugin [WIP]](https://github.com/soywod/himalaya/issues/142)
+  * [GUI [WIP]](https://github.com/soywod/himalaya/issues/343)
   * [TUI [WIP]](https://github.com/soywod/himalaya/issues/24)
 * Troubleshooting
   * [Gmail invalid credentials](./Troubleshooting:gmail-credentials)
