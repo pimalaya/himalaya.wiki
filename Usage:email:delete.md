@@ -1,57 +1,44 @@
-![image](https://user-images.githubusercontent.com/10437171/115159470-865fe400-a093-11eb-9482-7d91c20b8647.png)
+Deletes the email(s) from the target folder.
+
+*Warning: this command REALLY delete emails from the folder and cannot
+be retrieved. If you want to soft delete emails,
+[move](./Usage:email:move) it to your trash folder instead.*
 
 ## Usage
 
 ```
-himalaya delete <SEQ>
+himalaya delete <IDS>
 
 FLAGS:
-    -h, --help       Prints help information
-    -V, --version    Prints version information
+    -h, --help
+            Prints help information
+
+    -V, --version
+            Prints version information
+
 
 ARGS:
-    <SEQ>    Specifies the targetted message
+    <IDS>
+            Specifies a range of emails. The range follows the RFC3501 format.
 ```
 
-For example:
+## Examples
 
 ```sh
 himalaya delete 42
 
-# Delete from a specific mailbox
-himalaya --mailbox Sent delete 42
+# Deletes from a specific folder
+himalaya --folder Sent delete 42
 
-# Delete a sequence of message
+# Delete a sequence of emails (IMAP backend only)
 himalaya delete 42,45,49
 
-# Delete a range of message
+# Delete a range of message (IMAP backend only)
 himalaya delete 42:49
 
-# Delete all messages
+# Delete all messages (IMAP backend only)
 himalaya delete 1:\*
 ```
 
 *See the [RFC](https://tools.ietf.org/html/rfc3501#section-9) for more
 information about sequence sets.*
-
-### JSON
-
-```sh
-himalaya --output json delete 42
-```
-
-The output follows this structure:
-
-```rust
-struct Response {
-    response: String
-}
-```
-
-For example:
-
-```json
-{
-  "response": "Message 42 successfully deleted"
-}
-```

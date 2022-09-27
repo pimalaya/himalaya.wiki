@@ -3,7 +3,10 @@
 ## Usage
 
 ```
-himalaya mailboxes [OPTIONS]
+Lists folders
+
+USAGE:
+    himalaya folders [OPTIONS]
 
 FLAGS:
     -h, --help       Prints help information
@@ -16,38 +19,35 @@ OPTIONS:
 ### JSON
 
 ```sh
-himalaya --output json mailboxes
+himalaya --output json folders
 ```
 
-The output follows this structure:
+#### Structure
 
 ```rust
-struct Response {
-    response: Mbox[],
-}
-
-struct Mbox {
-    delim: string,
-    name: string,
-    attributes: string[],
+pub struct Folder {
+    /// Represents the folder hierarchie delimiter.
+    pub delim: String,
+    /// Represents the folder name.
+    pub name: String,
+    /// Represents the folder description.
+    pub desc: String,
 }
 ```
 
-For example:
+#### Example
 
 ```json
-{
-  "response": [
-    {
-      "delim": ".",
-      "name": "INBOX",
-      "attrs": ["\\HasNoChildren"]
-    },
-    {
-      "delim": ".",
-      "name": "Archives.2020",
-      "attrs": ["\\HasNoChildren", "\\Sent"]
-    }
-  ]
-}
+[
+  {
+    "delim": ".",
+    "name": "INBOX",
+    "desc": "HasNoChildren"
+  },
+  {
+    "delim": ".",
+    "name": "Archives.2020",
+    "desc": "HasNoChildren, Sent"
+  }
+]
 ```
