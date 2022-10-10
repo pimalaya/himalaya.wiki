@@ -1,3 +1,6 @@
+Lists accounts defined in the [config
+file](./Configuration:config-file).
+
 ## Usage
 
 ```
@@ -14,25 +17,8 @@ OPTIONS:
 ### JSON
 
 ```sh
-himalaya --output json accounts
+$ himalaya --output json accounts
 ```
-
-It returns a list of `Account`:
-
-```rust
-pub struct Account {
-    /// Represents the account name.
-    pub name: String,
-
-    /// Represents the backend name of the account.
-    pub backend: String,
-
-    /// Represents the default state of the account.
-    pub default: bool,
-}
-```
-
-For example:
 
 ```json
 [
