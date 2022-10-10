@@ -5,7 +5,7 @@ of those paths:
 * `$HOME/.config/himalaya/config.toml`
 * `$HOME/.himalayarc`
 
-The configuration path can be overridden with the argument
+The configuration file path can be overridden with the argument
 `--config|-c`.
 
 The file should follow this format:
@@ -24,26 +24,29 @@ account-config-2
 
 ## Global config
 
+The global config is the config that will be applied by default to all
+the accounts.
+
 * `display-name`: Represents the full display name of the user. It is
-  used for building the sender address when composing
-  messages. [string]
+  used for building the sender address `From` when composing
+  emails. [string]
 
 * `signature-delim`: Overrides the default signature delimiter
   `"--\n"`. [string]
 
 * `signature`: Represents the signature to add at the bottom of all
-  messages. It can be a string or a path to a signature file. The
+  emails. It can be a string or a path to a signature file. The
   signature supports TOML
   [multiline](https://toml.io/en/). [string|path]
 
-```toml
-signature = "~/.signature"
-
-signature = """
-Thank you,
-Regards,
-"""
-```
+  ```toml
+  signature = "~/.signature"
+  
+  signature = """
+  Thank you,
+  Regards,
+  """
+  ```
 
 * `downloads-dir`: Represents the directory to use when downloading
   attachments. [path]
@@ -63,49 +66,49 @@ Regards,
   email listings. [number]
 
 * `email-reading-headers`: Represents the default headers shown when
-  reading emails. [array]
+  reading emails. [array[string]]
 
 * `email-reading-format`: Represents the format type as described in
   the [RFC2646](https://www.ietf.org/rfc/rfc2646.txt). [struct]
 
-  - `flowed`: Does not restrict the content width.
+  * `flowed`: Does not restrict the content width.
   
-  ```toml
-  [account-name.format]
-  type = "flowed"
-  ```
+    ```toml
+    [account-name.format]
+    type = "flowed"
+    ```
   
-  - `fixed`: Forces the content width with a fixed amount of pixels.
+  * `fixed`: Forces the content width with a fixed amount of pixels.
   
-  ```toml
-  [account-name.format]
-  type = "fixed"
-  width = <number>
-  ```
+    ```toml
+    [account-name.format]
+    type = "fixed"
+    width = <number>
+    ```
   
-  - `auto`: Makes the content fit the terminal.
+  * `auto`: Makes the content fit the terminal.
   
-  ```toml
-  [account-name.format]
-  type = "auto"
-  ```
+    ```toml
+    [account-name.format]
+    type = "auto"
+    ```
 
 * `email-writing-encrypt-cmd`: Represents the shell command used to
-  encrypt a message. [string]
+  encrypt emails. [string]
 
   The command should be a script that takes 2 parameters: the email of
   the recipient and the temporary path containing the message to
   encrypt. Example with [GPG](https://gnupg.org/): `gpg -o - -eqar`
 
 * `email-reading-decrypt-cmd`: Represents the command used to decrypt
-a message. [string]
+  emails. [string]
 
   The command should be a script that takes 1 parameter: the temporary
   path containing the message to decrypt. Example with
   [GPG](https://gnupg.org/): `gpg -dq`.
 
 * `email-hooks`: Represents shell commands executed at specific email
-lifecycle. [struct]
+  lifecycle. [struct]
 
   ```toml
   [account-name.email-hooks]
@@ -121,7 +124,7 @@ lifecycle. [struct]
   check new messages (default = `"NEW"`). [string]
 
 * `watch-cmds`: Represents the shell commands to execute when changes
-  occur on the IMAP server. [array(string)]
+  occur on the IMAP server. [array[string]]
 
 ## Account config
 
@@ -156,17 +159,18 @@ The account config inherits from the global config, plus:
 * `maildir-root-dir` (required): Represents the path to the root
   directory. [path]
 
-  *Note: with the Maildir backend, the `folder-aliases` option can
-  contain path to other Maildir folders. For example, if your inbox is
-  located at `/my/maildir` and your sent folder at `/my/maildir/sent`,
-  then you can set up this kind of alias:*
-  
-  ```toml
-  maildir-dir = "/my/maildir"
-  [my-account.folder-aliases]
-  inbox = "/my/maildir"
-  sent = "/my/maildir/sent"
-  ```
+*Note: with the Maildir backend, the `folder-aliases` option can
+contain path to other Maildir folders. For example, if your inbox is
+located at `/my/maildir` and your sent folder at `/my/maildir/sent`,
+then you can set up this kind of alias:*
+
+```toml
+backend = "maildir"
+maildir-root-dir = "/my/maildir"
+[my-account.folder-aliases]
+inbox = "/my/maildir"
+sent = "/my/maildir/sent"
+```
   
 ### backend = "notmuch"
 
@@ -181,16 +185,17 @@ To activate this backend, you need to:
 * `notmuch-db-path` (required): Represents the path to the notmuch
   database file. [path]
 
-  *Note: since there is no concept of mailbox in Notmuch, the
-  `folder-aliases` option can be used to define custom Notmuch
-  queries. For example, you could define a virtual mailbox that list
-  all messages with both tags `inbox` and `work`:*
-  
-  ```toml
-  notmuch-db-path = "/my/notmuch"
-  [my-account.folder-aliases]
-  work = "tag:inbox and tag:work"
-  ```
+*Note: since there is no concept of mailbox in Notmuch, the
+`folder-aliases` option can be used to define custom Notmuch
+queries. For example, you could define a virtual mailbox that list
+all messages with both tags `inbox` and `work`:*
+
+```toml
+backend = "notmuch"
+notmuch-db-path = "/my/notmuch"
+[my-account.folder-aliases]
+work = "tag:inbox and tag:work"
+```
 
 ## Sender config
 
