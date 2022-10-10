@@ -5,7 +5,7 @@
   * [Nix](./Installation:nix)
   * [Binary](./Installation:binary)
   * [Sources](./Installation:sources)
-* Setup
+* Configuration
   * [Config file](./Configuration:config-file)
   * [Completion](./Configuration:completion)
 * Usage
@@ -35,10 +35,9 @@
     * [Set](./Usage:flag:set)
     * [Remove](./Usage:flag:remove)
 * User interfaces
-  * [Vim plugin](https://github.com/soywod/himalaya/tree/master/vim)
+  * [Vim plugin](https://git.sr.ht/~soywod/himalaya-vim)
   * [Emacs plugin [WIP]](https://github.com/soywod/himalaya/issues/142)
   * [GUI [WIP]](https://github.com/soywod/himalaya/issues/343)
-  * [TUI [WIP]](https://github.com/soywod/himalaya/issues/24)
 * Troubleshooting
   * [Gmail invalid credentials](./Troubleshooting:gmail-credentials)
 * Tips
@@ -48,5 +47,5 @@
   * [New messages counter](./Tips:new-msgs-counter)
   * [Autocomplete uids](./Tips:autocomplete-uids-jq-fzf)
 * [Contributing](https://github.com/soywod/himalaya/blob/master/CONTRIBUTING.md)
-* [License](https://github.com/soywod/himalaya/blob/master/LICENSE)
 * [Changelog](https://github.com/soywod/himalaya/blob/master/CHANGELOG.md)
+* [License](https://github.com/soywod/himalaya/blob/master/LICENSE)
