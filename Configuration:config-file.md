@@ -144,7 +144,9 @@ The account config inherits from the global config, plus:
 
 * `imap-port` (required): Represents the server port. [number]
 
-* `imap-starttls`: Uses STARTTLS instead of TLS/SSL. [boolean]
+* `imap-ssl`: Enables SSL. [boolean]
+
+* `imap-starttls`: Enables STARTTLS. [boolean]
 
 * `imap-insecure`: Allows invalid certificates, mostly for testing
   purpose. [boolean]
@@ -206,7 +208,9 @@ work = "tag:inbox and tag:work"
 
 * `smtp-port` (required): Represents the SMTP server port. [number]
 
-* `smtp-starttls`: Enables StartTLS. [boolean]
+* `smtp-ssl`: Enables SSL. [boolean]
+
+* `smtp-starttls`: Enables STARTTLS. [boolean]
 
 * `smtp-insecure`: Trusts any certificate. [boolean]
 
