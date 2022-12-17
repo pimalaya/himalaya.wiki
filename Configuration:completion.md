@@ -1,36 +1,10 @@
-To set up the completion, you need to execute the command `completion`. This
-command prints a generated script to the stdout. You will have to manually save
-and source it. For example:
-
-### Bash
-
-```shell
-himalaya completion bash > himalaya-completions.bash
-```
+Himalaya can generate completion scripts for various shells using the
+command `himalaya completion`. This command prints a generated script
+to the stdout. You will have to manually save and source it. For
+example, for the [fish](https://fishshell.com/) shell:
 
 ```shell
-# ~/.bashrc
-
-source himalaya-completions.bash
+$ himalaya completion fish > ~/.config/fish/completions/himalaya.fish
 ```
 
-### Fish
-
-```shell
-himalaya completion fish > himalaya.fish
-mv himalaya.fish ~/.config/fish/completions/
-```
-
-## Usage
-
-```
-USAGE:
-    himalaya completion <shell>
-
-FLAGS:
-    -h, --help       Prints help information
-    -V, --version    Prints version information
-
-ARGS:
-    <shell>     [possible values: zsh, bash, fish, powershell, elvish]
-```
+*Note: available shells are bash, elvish, fish, powershell and zsh.*

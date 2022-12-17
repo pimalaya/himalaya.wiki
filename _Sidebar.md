@@ -8,6 +8,10 @@
 * [Configuration](./Configuration)
   * [Config file](./Configuration:config-file)
   * [Completion](./Configuration:completion)
+  * [Man](./Configuration:man)
+  * Examples
+	* [Gmail](./Configuration:gmail)
+	* [Outlook](./Configuration:outlook)
 * [Usage](./Usage)
   * Account
     * [List](./Usage:account:list)

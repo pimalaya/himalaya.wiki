@@ -10,7 +10,7 @@ The configuration file path can be overridden with the argument
 
 The file should follow this format:
 
-```toml
+```
 global-config
 
 [account-name-1]
