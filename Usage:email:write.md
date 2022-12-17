@@ -41,7 +41,7 @@ OPTIONS:
 
 ### Examples
 
-```sh
+```shell
 $ himalaya write
 
 # With attachments

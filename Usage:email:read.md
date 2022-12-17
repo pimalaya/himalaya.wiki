@@ -20,7 +20,7 @@ ARGS:
 
 ### Examples
 
-```sh
+```shell
 $ himalaya read 42
 
 # Reads only text/html parts

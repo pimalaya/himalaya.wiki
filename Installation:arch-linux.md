@@ -1,21 +1,23 @@
-Himalaya can be installed on [Arch Linux](https://archlinux.org/) with either the community repository:
+Himalaya can be installed on [Arch Linux](https://archlinux.org/) with
+either the community repository:
 
-```sh
+```shell
 pacman -S himalaya
 ```
 
 or the [Arch User Repository](https://aur.archlinux.org/):
 
-```sh
+```shell
 git clone https://aur.archlinux.org/himalaya-git.git
 cd himalaya-git
 makepkg -isc
 ```
 
-If you use [`yay`](https://github.com/Jguer/yay), it is even simplier:
+If you use [yay](https://github.com/Jguer/yay), it is even simplier:
 
-```sh
+```shell
 yay -S himalaya-git
 ```
 
-*Thanks to [vestingz](https://github.com/vestingz) who created the repository.*
+*Thanks to [vestingz](https://github.com/vestingz) who created the
+repository.*

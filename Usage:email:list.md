@@ -17,7 +17,7 @@ OPTIONS:
 
 ### Examples
 
-```sh
+```shell
 $ himalaya list
 
 # With a specific page size
@@ -33,7 +33,7 @@ $ himalaya list --size 0
 
 ### JSON
 
-```sh
+```shell
 $ himalaya --output json list
 ```
 

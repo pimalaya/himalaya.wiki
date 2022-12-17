@@ -1,5 +1,5 @@
 Himalaya can be installed with [Homebrew](https://brew.sh/):
 
-```sh
+```shell
 brew install himalaya
 ```

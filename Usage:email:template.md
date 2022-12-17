@@ -20,7 +20,7 @@ SUBCOMMANDS:
 
 ### Examples
 
-```sh
+```shell
 # Generates a new template
 $ himalaya template new
 

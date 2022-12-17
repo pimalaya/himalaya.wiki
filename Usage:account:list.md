@@ -16,7 +16,7 @@ OPTIONS:
 
 ### JSON
 
-```sh
+```shell
 $ himalaya --output json accounts
 ```
 

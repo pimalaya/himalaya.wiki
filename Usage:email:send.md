@@ -16,7 +16,7 @@ ARGS:
 
 ### Examples
 
-```sh
+```shell
 $ himalaya send -- To: test@mail.com\r\n\r\nHello
 
 # Using stdin

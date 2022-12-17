@@ -1,0 +1,25 @@
+* Account
+  * [List](./Usage:account:list)
+* Folder
+  * [List](./Usage:folder:list)
+* Email
+  * [List](./Usage:email:list)
+  * [Search](./Usage:email:search)
+  * [Sort](./Usage:email:sort)
+  * [Read](./Usage:email:read)
+  * [Write](./Usage:email:write)
+  * [Reply](./Usage:email:reply)
+  * [Forward](./Usage:email:forward)
+  * [Copy](./Usage:email:copy)
+  * [Move](./Usage:email:move)
+  * [Delete](./Usage:email:delete)
+  * [Download attachments](./Usage:email:attachments)
+  * [Generate template](./Usage:email:template)
+  * [Save](./Usage:email:save)
+  * [Send](./Usage:email:send)
+  * [Notify](./Usage:email:notify)
+  * [Watch](./Usage:email:watch)
+* Flag
+  * [Add](./Usage:flag:add)
+  * [Set](./Usage:flag:set)
+  * [Remove](./Usage:flag:remove)

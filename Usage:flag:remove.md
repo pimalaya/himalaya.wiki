@@ -23,6 +23,6 @@ ARGS:
 
 ### Examples
 
-```sh
+```shell
 $ himalaya flag remove 42 seen recent
 ```

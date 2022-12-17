@@ -1,6 +1,6 @@
 ## Autocomplete uids
 
-```sh
+```shell
 himalaya -o json list | jq '.response[].uid' | fzf
 ```
 
@@ -8,12 +8,12 @@ himalaya -o json list | jq '.response[].uid' | fzf
 
 ## Fish shell uid completion
 
-```sh
+```shell
 complete -k -f -c himalaya -n "__fish_seen_subcommand_from copy c delete d read r reply" -a "(himalaya -o json list | jq -r '.response[]| [.uid, .sender + \" ✹ \" + .subject]|@tsv')"
 ```
 with flags : 
 
-```sh
+```shell
 complete -k -f -c himalaya -n "__fish_seen_subcommand_from copy delete d read r reply" -a "(himalaya -o json list --size 40 | jq -r 'def fl(\$k): def seen(\$k): if \$k|index(\"Seen\") then \"  \" else \"s \" end; def answered(\$k): if \$k|index(\"Answered\") then \"a \" else \"  \" end;  seen(\$k)+answered(\$k); .response[]| [.uid, fl(.flags)+.sender+\" ✹ \"+.subject]|@tsv')"
 ```
 
@@ -21,6 +21,6 @@ complete -k -f -c himalaya -n "__fish_seen_subcommand_from copy delete d read r 
 
 ## Fish shell mailbox completion
 
-```sh
+```shell
 complete -k -f -c himalaya -s m -l mailbox -a "(himalaya -o json mailboxes | jq -r '.response[].name')"
 ```

@@ -10,7 +10,7 @@ The configuration file path can be overridden with the argument
 
 The file should follow this format:
 
-```
+```toml
 global-config
 
 [account-name-1]
@@ -144,7 +144,9 @@ The account config inherits from the global config, plus:
 
 * `imap-port` (required): Represents the server port. [number]
 
-* `imap-starttls`: Uses STARTTLS instead of TLS/SSL. [boolean]
+* `imap-ssl`: Enables SSL. [boolean]
+
+* `imap-starttls`: Enables STARTTLS. [boolean]
 
 * `imap-insecure`: Allows invalid certificates, mostly for testing
   purpose. [boolean]
@@ -187,8 +189,8 @@ To activate this backend, you need to:
 
 *Note: since there is no concept of mailbox in Notmuch, the
 `folder-aliases` option can be used to define custom Notmuch
-queries. For example, you could define a virtual mailbox that list
-all messages with both tags `inbox` and `work`:*
+queries. For example, you could define a virtual mailbox that list all
+messages with both tags `inbox` and `work`:*
 
 ```toml
 backend = "notmuch"
@@ -206,7 +208,9 @@ work = "tag:inbox and tag:work"
 
 * `smtp-port` (required): Represents the SMTP server port. [number]
 
-* `smtp-starttls`: Enables StartTLS. [boolean]
+* `smtp-ssl`: Enables SSL. [boolean]
+
+* `smtp-starttls`: Enables STARTTLS. [boolean]
 
 * `smtp-insecure`: Trusts any certificate. [boolean]
 
