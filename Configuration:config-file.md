@@ -10,7 +10,7 @@ The configuration file path can be overridden with the argument
 
 The file should follow this format:
 
-```
+```toml
 global-config
 
 [account-name-1]
@@ -189,8 +189,8 @@ To activate this backend, you need to:
 
 *Note: since there is no concept of mailbox in Notmuch, the
 `folder-aliases` option can be used to define custom Notmuch
-queries. For example, you could define a virtual mailbox that list
-all messages with both tags `inbox` and `work`:*
+queries. For example, you could define a virtual mailbox that list all
+messages with both tags `inbox` and `work`:*
 
 ```toml
 backend = "notmuch"

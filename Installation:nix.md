@@ -1,14 +1,14 @@
 Himalaya can be installed with
 [Nix](https://serokell.io/blog/what-is-nix):
 
-```console
+```shell
 nix-env -i himalaya
 ```
 
 You can also use the git repository for a more up-to-date (but less
 stable) version:
 
-```console
+```shell
 nix-env -if https://github.com/soywod/himalaya/archive/develop.tar.gz
 # or, from within the source tree checkout
 nix-env -if .
@@ -17,7 +17,7 @@ nix-env -if .
 If you have the [Flakes](https://nixos.wiki/wiki/Flakes) feature
 enabled:
 
-```console
+```shell
 nix profile install himalaya
 # or, from within the source tree checkout
 nix profile install
@@ -30,7 +30,7 @@ nix run himalaya
 
 To enter a development shell:
 
-```console
+```shell
 nix-shell
 # or, with the Flakes feature enabled
 nix develop

@@ -1,7 +1,7 @@
 Himalaya logs are based on [`env_logger`](https://crates.io/crates/env_logger).
 You can adjust the logs level with the environment variable `RUST_LOG`:
 
-```console
+```shell
 RUST_LOG=debug himalaya
 ```
 
@@ -9,13 +9,13 @@ RUST_LOG=debug himalaya
 
 You can also filter by module:
 
-```console
+```shell
 RUST_LOG=himalaya::imap=debug himalaya
 ```
 
 You can disable colors with the `RUST_LOG_STYLE` environment variable:
 
-```console
+```shell
 RUST_LOG=debug RUST_LOG_STYLE=never himalaya
 ```
 
@@ -24,6 +24,6 @@ RUST_LOG=debug RUST_LOG_STYLE=never himalaya
 Logs are written to the `stderr`, which means that you can redirect them easily
 to a file:
 
-```console
+```shell
 RUST_LOG=debug himalaya 2>/tmp/himalaya.log
 ```

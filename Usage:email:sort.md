@@ -41,7 +41,7 @@ ARGS:
 
 #### Examples
 
-```console
+```shell
 # Sort all messages by subject
 $ himalaya sort --page-size 20 --criterion subject all
 
@@ -59,7 +59,7 @@ The query system is not yet implemented for the notmuch backend.
 
 ### JSON
 
-```console
+```shell
 $ himalaya --output json sort --criterion subject all
 ```
 

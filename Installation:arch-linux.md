@@ -1,13 +1,13 @@
 Himalaya can be installed on [Arch Linux](https://archlinux.org/) with
 either the community repository:
 
-```console
+```shell
 pacman -S himalaya
 ```
 
 or the [Arch User Repository](https://aur.archlinux.org/):
 
-```console
+```shell
 git clone https://aur.archlinux.org/himalaya-git.git
 cd himalaya-git
 makepkg -isc
@@ -15,7 +15,7 @@ makepkg -isc
 
 If you use [yay](https://github.com/Jguer/yay), it is even simplier:
 
-```console
+```shell
 yay -S himalaya-git
 ```
 

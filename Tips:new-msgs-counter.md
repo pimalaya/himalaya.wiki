@@ -11,7 +11,7 @@ configuration.
 For this we will need [`jq`](https://stedolan.github.io/jq/), a CLI JSON
 processor.
 
-```console
+```shell
 himalaya --output json search NEW | jq -r '.response|length' >> /tmp/himalaya-counter
 ```
 
@@ -52,7 +52,7 @@ RestartSec=10
 WantedBy=default.target
 ```
 
-```console
+```shell
 systemctl --user enable himalaya-watcher
 systemctl --user start  himalaya-watcher
 
