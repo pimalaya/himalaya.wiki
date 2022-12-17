@@ -12,6 +12,7 @@
   * Examples
 	* [Gmail](./Configuration:gmail)
 	* [Outlook](./Configuration:outlook)
+	* *[Any suggestion?](mailto:~soywod/himalaya@lists.sr.ht)*
 * [Usage](./Usage)
   * Account
     * [List](./Usage:account:list)
