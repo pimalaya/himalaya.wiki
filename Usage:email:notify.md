@@ -3,7 +3,7 @@ executes the command `notify-cmd` defined in the [config
 file](./Configuration:config-file). By default, it will execute the
 command:
 
-```sh
+```console
 notify-send "📫 <sender>" "<subject>"
 ```
 
@@ -26,7 +26,7 @@ RestartSec=10
 WantedBy=default.target
 ```
 
-```sh
+```console
 systemctl --user enable himalaya.service
 systemctl --user start  himalaya.service
 ```
@@ -48,7 +48,7 @@ OPTIONS:
 
 ### Examples
 
-```sh
+```console
 $ himalaya notify
 
 # With a shorter keepalive duration

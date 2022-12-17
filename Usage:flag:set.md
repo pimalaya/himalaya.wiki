@@ -23,6 +23,6 @@ ARGS:
 
 ### Examples
 
-```sh
+```console
 $ himalaya flag set 42 seen recent
 ```

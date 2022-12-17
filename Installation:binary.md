@@ -1,6 +1,6 @@
 Himalaya can be installed with a prebuilt binary:
 
-```sh
+```console
 # As root:
 curl -sSL https://raw.githubusercontent.com/soywod/himalaya/master/install.sh | sudo sh
 
@@ -8,6 +8,8 @@ curl -sSL https://raw.githubusercontent.com/soywod/himalaya/master/install.sh | 
 curl -sSL https://raw.githubusercontent.com/soywod/himalaya/master/install.sh | PREFIX=~/.local sh
 ```
 
-Those commands install the latest binary from the [GitHub releases](https://github.com/soywod/himalaya/releases) section.
+Those commands install the latest binary from the [GitHub
+releases](https://github.com/soywod/himalaya/releases) section.
 
-*Linux, OSX and Windows are supported. Note that some features may not work as expected on Windows.*
+*Note: Linux, macOS and Windows are supported. Note that some features
+may not work as expected on Windows.*

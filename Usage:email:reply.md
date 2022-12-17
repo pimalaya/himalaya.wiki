@@ -37,7 +37,7 @@ ARGS:
 
 ### Examples
 
-```sh
+```console
 $ himalaya reply 42
 
 # Reply to all recipients

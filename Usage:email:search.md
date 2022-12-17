@@ -98,7 +98,7 @@ TO <string>
 
 #### Examples
 
-```sh
+```console
 # With a specific page size
 $ himalaya search --page-size 20 all
 
@@ -253,7 +253,7 @@ property:<key>=<value>
 
 ### JSON
 
-```sh
+```console
 $ himalaya --output json search all
 ```
 

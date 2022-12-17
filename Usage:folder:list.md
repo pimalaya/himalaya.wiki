@@ -15,7 +15,7 @@ OPTIONS:
 
 ### JSON
 
-```sh
+```console
 $ himalaya --output json folders
 ```
 

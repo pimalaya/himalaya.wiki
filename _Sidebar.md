@@ -1,14 +1,14 @@
-* Installation
+* [Installation](./Installation)
   * [Arch Linux](./Installation:arch-linux)
   * [Homebrew](./Installation:homebrew)
   * [Cargo](./Installation:cargo)
   * [Nix](./Installation:nix)
   * [Binary](./Installation:binary)
   * [Sources](./Installation:sources)
-* Configuration
+* [Configuration](./Configuration)
   * [Config file](./Configuration:config-file)
   * [Completion](./Configuration:completion)
-* Usage
+* [Usage](./Usage)
   * Account
     * [List](./Usage:account:list)
   * Folder

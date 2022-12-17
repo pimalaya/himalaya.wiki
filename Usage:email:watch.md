@@ -21,7 +21,7 @@ RestartSec=10
 WantedBy=default.target
 ```
 
-```sh
+```console
 systemctl --user enable himalaya.service
 systemctl --user start  himalaya.service
 ```
@@ -43,7 +43,7 @@ OPTIONS:
 
 ### Examples
 
-```sh
+```console
 $ himalaya notify
 
 # With a shorter keepalive duration

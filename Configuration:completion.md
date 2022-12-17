@@ -4,11 +4,11 @@ and source it. For example:
 
 ### Bash
 
-```sh
+```console
 himalaya completion bash > himalaya-completions.bash
 ```
 
-```sh
+```console
 # ~/.bashrc
 
 source himalaya-completions.bash
@@ -16,7 +16,7 @@ source himalaya-completions.bash
 
 ### Fish
 
-```sh
+```console
 himalaya completion fish > himalaya.fish
 mv himalaya.fish ~/.config/fish/completions/
 ```

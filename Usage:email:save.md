@@ -15,7 +15,7 @@ ARGS:
 
 ### Examples
 
-```sh
+```console
 $ himalaya save -- From: test@mail.com\r\n\r\nHello
 
 # Saves to the custom folder

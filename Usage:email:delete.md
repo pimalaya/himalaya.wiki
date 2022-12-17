@@ -24,7 +24,7 @@ ARGS:
 
 ### Examples
 
-```sh
+```console
 $ himalaya delete 42
 
 # Deletes from a specific folder

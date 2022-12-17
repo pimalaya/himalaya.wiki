@@ -43,7 +43,7 @@ Create Both
 
 We can start the synchronization with:
 
-```bash
+```console
 mbsync posteo
 ```
 
@@ -104,7 +104,7 @@ namespace inbox {
 
 First we need to generate a password for our virtual user:
 
-```sh
+```console
 doveadm pw -s CRYPT
 ```
 
@@ -154,7 +154,7 @@ Since we are using dovecot as a proxy for our `Maildir`, we can generate
 self-signed certs. Dovecot provides a `mkcert.sh` (on Arch Linux it is available
 at `/usr/share/doc/dovecot`) that creates certs for us:
 
-```sh
+```console
 sudo chmod +x /usr/share/doc/dovecot/mkcert.sh
 sudo /usr/share/doc/dovecot/mkcert.sh
 ```
@@ -163,14 +163,14 @@ sudo /usr/share/doc/dovecot/mkcert.sh
 
 Now everything is configured, we can restart and enable dovecot:
 
-```sh
+```console
 sudo systemctl restart dovecot
 sudo systemctl enable dovecot
 ```
 
 The IMAP server should be available at `localhost:993`. You can check with:
 
-```sh
+```console
 telnet localhost 993
 ```
 
@@ -235,7 +235,7 @@ RestartSec=10
 WantedBy=multi-user.target
 ```
 
-```sh
+```console
 systemctl --user restart himalaya
 ```
 
