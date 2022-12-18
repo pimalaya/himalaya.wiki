@@ -14,8 +14,7 @@
 	* [Outlook](./Configuration:outlook)
 	* *[Any suggestion?](mailto:~soywod/himalaya@lists.sr.ht)*
 * [Usage](./Usage)
-  * Account
-    * [List](./Usage:account:list)
+  * [List accounts](./Usage:list-accounts)
   * Folder
     * [List](./Usage:folder:list)
   * Email
