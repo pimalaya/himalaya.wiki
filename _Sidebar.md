@@ -15,8 +15,7 @@
 	* *[Any suggestion?](mailto:~soywod/himalaya@lists.sr.ht)*
 * [Usage](./Usage)
   * [List accounts](./Usage:list-accounts)
-  * Folder
-    * [List](./Usage:folder:list)
+  * [List folders](./Usage:list-folders)
   * Email
     * [List](./Usage:email:list)
     * [Search](./Usage:email:search)
