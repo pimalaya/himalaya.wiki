@@ -6,17 +6,15 @@
   * [Binary](./Installation:binary)
   * [Sources](./Installation:sources)
 * [Configuration](./Configuration)
-  * [Config file](./Configuration:config-file)
-  * [Completion](./Configuration:completion)
-  * [Man](./Configuration:man)
-  * Examples
-	* [Gmail](./Configuration:gmail)
-	* [Outlook](./Configuration:outlook)
-	* *[Any suggestion?](mailto:~soywod/himalaya@lists.sr.ht)*
+  * [Gmail](./Configuration:gmail)
+  * [Outlook](./Configuration:outlook)
+  * *[Any suggestion?](mailto:~soywod/himalaya@lists.sr.ht)*
 * [Usage](./Usage)
   * [List accounts](./Usage:list-accounts)
   * [List folders](./Usage:list-folders)
   * [List envelopes](./Usage:list-envelopes)
+  * [Generate completion scripts](./Usage:completion)
+  * [Generate man pages](./Usage:man)
   * Email
     * [List](./Usage:email:list)
     * [Search](./Usage:email:search)

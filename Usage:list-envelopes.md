@@ -16,9 +16,17 @@ Customizes the pagination size. Defaults to 10, which means 10
 envelopes can be displayed at the same time. This option overrides the
 config option `email-listing-page-size`.
 
+```shell
+$ himalaya envelopes -s 50
+```
+
 ### `-p|--page`
 
 Customizes the current page being displayed. Defaults to 1.
+
+```shell
+$ himalaya envelopes -p 5
+```
 
 ### `-w|--max-width`
 
@@ -28,5 +36,5 @@ plugin](https://git.sr.ht/~soywod/himalaya-vim)): it prevents the
 table to overflow its parent container (tab/window/buffer).
 
 ```shell
-$ himalaya folders -w 50
+$ himalaya envelopes -w 50
 ```
