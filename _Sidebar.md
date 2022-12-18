@@ -16,6 +16,7 @@
 * [Usage](./Usage)
   * [List accounts](./Usage:list-accounts)
   * [List folders](./Usage:list-folders)
+  * [List envelopes](./Usage:list-envelopes)
   * Email
     * [List](./Usage:email:list)
     * [Search](./Usage:email:search)

@@ -69,3 +69,4 @@ The possible values for this option are:
 
 * [List accounts](./Usage:list-accounts)
 * [List folders](./Usage:list-folders)
+* [List envelopes](./Usage:list-envelopes)
