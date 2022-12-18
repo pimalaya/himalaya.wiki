@@ -24,7 +24,6 @@
   * [Generate completion scripts](./Usage:completion)
   * [Generate man pages](./Usage:man)
   * Email
-    * [Read](./Usage:email:read)
     * [Write](./Usage:email:write)
     * [Reply](./Usage:email:reply)
     * [Forward](./Usage:email:forward)

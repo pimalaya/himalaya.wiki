@@ -17,7 +17,7 @@ envelopes can be displayed at the same time. This option overrides the
 config option `email-listing-page-size`.
 
 ```shell
-$ himalaya envelopes -s 50
+$ himalaya list -s 50
 ```
 
 ### `-p|--page`
@@ -25,7 +25,7 @@ $ himalaya envelopes -s 50
 Customizes the current page being displayed. Defaults to 1.
 
 ```shell
-$ himalaya envelopes -p 5
+$ himalaya list -p 5
 ```
 
 ### `-w|--max-width`
@@ -36,7 +36,7 @@ plugin](https://git.sr.ht/~soywod/himalaya-vim)): it prevents the
 table to overflow its parent container (tab/window/buffer).
 
 ```shell
-$ himalaya envelopes -w 50
+$ himalaya list -w 50
 ```
 
 ## Search options
