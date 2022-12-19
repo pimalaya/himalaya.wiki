@@ -101,10 +101,10 @@ This plain text part is an attachment.
 <#/multipart>
 ```
 
-If you want more example, see
+More examples are available at
 [mime-msg-builder/examples](https://git.sr.ht/~soywod/mime-msg-builder/tree/master/item/examples).
 
-The full API will be soon available.
+*Note: the full API will be soon available.*
 
 ## Edition
 
@@ -123,9 +123,13 @@ Once the editor exited, the following actions will be prompted:
 - `r` saves the template remotely (in the draft folder)
 - `d` discards the template
 
-## Write/new options
+## Write or new
 
-### `-H|--header`
+Writes a new email from scratch.
+
+### Options
+
+#### `-H|--header`
 
 Overrides the template headers. A header should be in a form
 `KEY:VAL`. If the value contains spaces then the option needs to be
@@ -135,7 +139,7 @@ quoted:
 $ himalaya write -H "Subject:Overrides subject"
 ```
 
-### `-b|--body`
+#### `-b|--body`
 
 Overrides the entire template body.
 
@@ -143,12 +147,16 @@ Overrides the entire template body.
 $ himalaya write -b "New body"
 ```
 
-## Forward options
+## Forward
+
+Forwards an email.
 
 The `forward` command takes the same options as the `write` (or the
 `new`) command, plus:
 
-### `id`
+### Options
+
+#### `id`
 
 The `id` argument represents the identifier of the email from which
 the forward template will be built from.
@@ -157,12 +165,16 @@ the forward template will be built from.
 $ himalaya forward 42
 ```
 
-## Reply options
+## Reply
+
+Replies to an email at one or more sender.
 
 The `reply` command takes the same options as the `forward` command,
 plus:
 
-### `-a|--all`
+### Options
+
+#### `-a|--all`
 
 Replies to all recipients instead of the first one. The `Cc` addresses
 are also transfered.

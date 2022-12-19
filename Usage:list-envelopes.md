@@ -8,9 +8,13 @@ Himalaya can list envelopes belonging to a folder with the commands
   is empty) of the first sender of the envelope
 * `date`: represents the sent date of the envelope
 
-## List options
+## List
 
-### `-s|--page-size`
+Lists paginated envelopes.
+
+### Options
+
+#### `-s|--page-size`
 
 Customizes the pagination size. Defaults to 10, which means 10
 envelopes can be displayed at the same time. This option overrides the
@@ -20,7 +24,7 @@ config option `email-listing-page-size`.
 $ himalaya list -s 50
 ```
 
-### `-p|--page`
+#### `-p|--page`
 
 Customizes the current page being displayed. Defaults to 1.
 
@@ -28,7 +32,7 @@ Customizes the current page being displayed. Defaults to 1.
 $ himalaya list -p 5
 ```
 
-### `-w|--max-width`
+#### `-w|--max-width`
 
 Represents the maximum width (in pixels) of the table. This option is
 particularly useful for CLI-based clients (for example the [Vim
@@ -39,17 +43,21 @@ table to overflow its parent container (tab/window/buffer).
 $ himalaya list -w 50
 ```
 
-## Search options
+## Search
+
+Filters and list envelopes according to the given query.
 
 The `search` command takes the same options as the `list` command, plus:
 
-### `query`
+### Option
+
+#### `query`
 
 Filters envelopes according to the given query as last
 argument(s). The query API changes depending on the backend set up for
 the current account:
 
-#### IMAP
+##### IMAP
 
 The query system is based on the
 [RFC3501](https://tools.ietf.org/html/rfc3501#section-6.4.4). Here an
@@ -119,11 +127,11 @@ TO <string>
 himalaya search not seen from github
 ```
 
-#### Maildir
+##### Maildir
 
 The query system is not yet implemented for the maildir backend.
 
-#### Notmuch
+##### Notmuch
 
 The query is forwarded directly to the notmuch lib, which means you
 can use everything from the
@@ -256,17 +264,21 @@ property:<key>=<value>
 himalaya search tag:inbox and tag:work
 ```
 
-## Sort options
+## Sort
+
+Filters and sorts envelopes according to the given query and criteria.
 
 The `sort` command takes the same options as the `search` command,
 plus:
 
-### `-c|--criterion`
+### Options
+
+#### `-c|--criterion`
 
 Sorts the envelopes according to the given criterion. The criterion
 API changes depending on the backend set up for the current account:
 
-#### IMAP
+##### IMAP
 
 Possible values:
 
@@ -289,10 +301,10 @@ Possible values:
 himalaya sort -c arrival -c from not seen
 ```
 
-#### Maildir
+##### Maildir
 
 Criteria are not yet implemented for the maildir backend.
 
-#### Notmuch
+##### Notmuch
 
 Criteria are not yet implemented for the notmuch backend.

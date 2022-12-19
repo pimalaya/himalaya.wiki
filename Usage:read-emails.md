@@ -1,9 +1,9 @@
 Himalaya can read text bodies of emails. Email are selected using
 their identifier.
 
-## Options
+### Options
 
-### `-t|--mime-type`
+#### `-t|--mime-type`
 
 Changes the MIME type strategy used to read emails. Possible values
 are:
@@ -19,7 +19,7 @@ are:
 $ himalaya read -t html 42
 ```
 
-### `-s|--sanitize`
+#### `-s|--sanitize`
 
 Sanitizes `text/plain` parts by cleaning and merging spaces, tabs, new
 lines and `text/html` parts by removing HTML markup.
@@ -28,7 +28,7 @@ lines and `text/html` parts by removing HTML markup.
 $ himalaya read -s 42
 ```
 
-### `-r|--raw`
+#### `-r|--raw`
 
 Reads the raw email as an UTF-8 string.
 
@@ -36,7 +36,7 @@ Reads the raw email as an UTF-8 string.
 $ himalaya read -r  42
 ```
 
-### `-H|--header`
+#### `-H|--header`
 
 Adds additional headers at the top of the read email. Those headers
 are concatenated with the config's `email-reading-headers` ones.

@@ -2,20 +2,20 @@
 
 *Note: common options needs to be set before any command.*
 
-### `-c|--config`
+#### `-c|--config`
 
 Uses a specific config file location instead of the default ones. This
 option takes a path as an argument. The path is shell expanded, which
 means it can contain `~` and environment variables.
 
-### `-a|--account`
+#### `-a|--account`
 
 Selects a specific account. The account names correspond to the TOML
 sections defined in your config file. By default (when the option is
 omitted), it selects the first default account. A default account is
 an account with the property `default = true` set.
 
-### `-o|--output`
+#### `-o|--output`
 
 Customizes the output format:
 
@@ -24,7 +24,7 @@ Customizes the output format:
 * `json` displays single resource in as object and multiple resources
   as an array of objects
   
-### `-l|--log-level`
+#### `-l|--log-level`
 
 Defines the log level of the application:
 
@@ -44,7 +44,7 @@ $ himalaya -l debug
 $ RUST_LOG=debug himalaya
 ```
 
-### `-C|--color`
+#### `-C|--color`
 
 Controls whenever colors should be used or not. The default setting is
 `auto`, which means himalaya will try to guess when to use colors. For
@@ -76,7 +76,7 @@ The possible values for this option are:
 * [Download emails attachments](./Usage:download-emails-attachments)
 * [Copy/move/delete emails](./Usage:copy-move-delete-emails)
 * [Add/set/remove flags](./Usage:add-set-remove-flags)
-* [Notify/watch commands](./Usage:notify-watch-commands)
+* [Real-time notifications](./Usage:real-time-notifications)
 * [Generate emails templates](./Usage:emails-templates)
 * [Generate completion scripts](./Usage:completion)
 * [Generate man pages](./Usage:man)

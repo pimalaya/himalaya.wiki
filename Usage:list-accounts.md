@@ -7,9 +7,9 @@ accounts`. Three properties are displayed:
 * `default`: represents the defaultness of the account (true if the
   option `default = true` is set, false otherwise)
 
-## Options
+### Options
 
-### `-w|--max-width`
+#### `-w|--max-width`
 
 Represents the maximum width (in pixels) of the table. This option is
 particularly useful for CLI-based clients (for example the [Vim

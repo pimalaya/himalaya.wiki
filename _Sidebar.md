@@ -19,7 +19,7 @@
   * [Download emails attachments](./Usage:download-emails-attachments)
   * [Copy/move/delete emails](./Usage:copy-move-delete-emails)
   * [Add/set/remove flags](./Usage:add-set-remove-flags)
-  * [Notify/watch commands](./Usage:notify-watch-commands)
+  * [Real-time notifications](./Usage:real-time-notifications)
   * [Generate emails templates](./Usage:emails-templates)
   * [Generate completion scripts](./Usage:completion)
   * [Generate man pages](./Usage:man)
@@ -31,8 +31,6 @@
     * [Generate template](./Usage:email:template)
     * [Save](./Usage:email:save)
     * [Send](./Usage:email:send)
-    * [Notify](./Usage:email:notify)
-    * [Watch](./Usage:email:watch)
   * Flag
     * [Add](./Usage:flag:add)
     * [Set](./Usage:flag:set)

@@ -5,9 +5,9 @@ are displayed:
 * `name`: represents the name of the folder
 * `desc`: represents the description of the folder
 
-## Options
+### Options
 
-### `-w|--max-width`
+#### `-w|--max-width`
 
 Represents the maximum width (in pixels) of the table. This option is
 particularly useful for CLI-based clients (for example the [Vim
