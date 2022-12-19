@@ -31,10 +31,6 @@
     * [Generate template](./Usage:email:template)
     * [Save](./Usage:email:save)
     * [Send](./Usage:email:send)
-  * Flag
-    * [Add](./Usage:flag:add)
-    * [Set](./Usage:flag:set)
-    * [Remove](./Usage:flag:remove)
 * User interfaces
   * [Vim plugin](https://git.sr.ht/~soywod/himalaya-vim)
   * [Emacs plugin [WIP]](https://github.com/soywod/himalaya/issues/142)
