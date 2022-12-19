@@ -26,8 +26,6 @@
   * Email
     * [Download attachments](./Usage:email:attachments)
     * [Generate template](./Usage:email:template)
-    * [Save](./Usage:email:save)
-    * [Send](./Usage:email:send)
 * User interfaces
   * [Vim plugin](https://git.sr.ht/~soywod/himalaya-vim)
   * [Emacs plugin [WIP]](https://github.com/soywod/himalaya/issues/142)
