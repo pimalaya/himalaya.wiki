@@ -24,9 +24,6 @@
   * [Generate completion scripts](./Usage:completion)
   * [Generate man pages](./Usage:man)
   * Email
-    * [Copy](./Usage:email:copy)
-    * [Move](./Usage:email:move)
-    * [Delete](./Usage:email:delete)
     * [Download attachments](./Usage:email:attachments)
     * [Generate template](./Usage:email:template)
     * [Save](./Usage:email:save)
