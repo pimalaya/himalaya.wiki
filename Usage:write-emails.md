@@ -152,14 +152,9 @@ $ himalaya write -b "New body"
 Forwards an email.
 
 The `forward` command takes the same options as the `write` (or the
-`new`) command, plus:
-
-### Options
-
-#### `id`
-
-The `id` argument represents the identifier of the email from which
-the forward template will be built from.
+`new`) command, plus an `id` argument. The `id` represents the
+identifier of the email from which the forward template will be built
+from.
 
 ```shell
 $ himalaya forward 42
@@ -169,10 +164,8 @@ $ himalaya forward 42
 
 Replies to an email at one or more sender.
 
-The `reply` command takes the same options as the `forward` command,
-plus:
-
-### Options
+The `reply` command takes the same options and arguments as the
+`forward` command, plus:
 
 #### `-a|--all`
 

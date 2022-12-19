@@ -20,12 +20,11 @@
   * [Copy/move/delete emails](./Usage:copy-move-delete-emails)
   * [Add/set/remove flags](./Usage:add-set-remove-flags)
   * [Real-time notifications](./Usage:real-time-notifications)
-  * [Generate emails templates](./Usage:emails-templates)
+  * [Generate emails templates](./Usage:generate-templates)
   * [Generate completion scripts](./Usage:completion)
   * [Generate man pages](./Usage:man)
   * Email
     * [Download attachments](./Usage:email:attachments)
-    * [Generate template](./Usage:email:template)
 * User interfaces
   * [Vim plugin](https://git.sr.ht/~soywod/himalaya-vim)
   * [Emacs plugin [WIP]](https://github.com/soywod/himalaya/issues/142)
