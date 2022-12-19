@@ -20,17 +20,13 @@
   * [Copy/move/delete emails](./Usage:copy-move-delete-emails)
   * [Add/set/remove flags](./Usage:add-set-remove-flags)
   * [Real-time notifications](./Usage:real-time-notifications)
-  * [Generate emails templates](./Usage:generate-templates)
+  * [Manage email templates](./Usage:manage-templates)
   * [Generate completion scripts](./Usage:completion)
   * [Generate man pages](./Usage:man)
-  * Email
-    * [Download attachments](./Usage:email:attachments)
 * User interfaces
   * [Vim plugin](https://git.sr.ht/~soywod/himalaya-vim)
   * [Emacs plugin [WIP]](https://github.com/soywod/himalaya/issues/142)
   * [GUI [WIP]](https://github.com/soywod/himalaya/issues/343)
-* Troubleshooting
-  * [Gmail invalid credentials](./Troubleshooting:gmail-credentials)
 * Tips
   * [Debug and logs](./Tips:debug-and-logs)
   * [Disable colors](./Tips:disable-colors)

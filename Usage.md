@@ -77,6 +77,6 @@ The possible values for this option are:
 * [Copy/move/delete emails](./Usage:copy-move-delete-emails)
 * [Add/set/remove flags](./Usage:add-set-remove-flags)
 * [Real-time notifications](./Usage:real-time-notifications)
-* [Generate emails templates](./Usage:generate-templates)
+* [Manage email templates](./Usage:manage-templates)
 * [Generate completion scripts](./Usage:completion)
 * [Generate man pages](./Usage:man)
