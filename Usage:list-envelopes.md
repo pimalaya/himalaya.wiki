@@ -286,7 +286,7 @@ Possible values:
 * `to:desc`: sorts envelopes by recipient descending
 
 ```shell
-himalaya sort -c arrival -- new
+himalaya sort -c arrival -c from not seen
 ```
 
 #### Maildir

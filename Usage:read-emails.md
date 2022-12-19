@@ -39,8 +39,8 @@ $ himalaya read -r  42
 ### `-H|--header`
 
 Adds additional headers at the top of the read email. Those headers
-are concatenated with the config ones `email_reading_headers`.
+are concatenated with the config's `email-reading-headers` ones.
 
 ```shell
-$ himalaya read -H From 42
+$ himalaya read -H From -H To 42
 ```
