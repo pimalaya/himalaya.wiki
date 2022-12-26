@@ -8,6 +8,7 @@
 * [Configuration](./Configuration)
   * [Gmail](./Configuration:gmail)
   * [Outlook](./Configuration:outlook)
+  * [iCloud Mail](./Configuration:icloud-mail)
   * *[Any suggestion?](mailto:~soywod/himalaya@lists.sr.ht)*
 * [Usage](./Usage)
   * [List accounts](./Usage:list-accounts)
